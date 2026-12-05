@@ -98,9 +98,6 @@ input:checked+.sl::before{transform:translateX(18px)}
 .pbody{padding:14px}
 .pbody h4{margin-bottom:4px;font-size:15px}
 .pprice{color:var(--accent);font-weight:700;font-size:18px;margin:5px 0}
-.cat-ctrls{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}
-.cat-ctrls input{flex:1;min-width:160px;margin:0}
-.cat-ctrls select{width:auto;margin:0}
 .gal-main{background:var(--panel);border-radius:8px;aspect-ratio:1;max-height:380px;width:100%;display:flex;align-items:center;justify-content:center;overflow:hidden;color:var(--dim)}
 .gal-main img{width:100%;height:100%;object-fit:contain}
 .gal-th{display:flex;gap:8px;margin-top:8px}
@@ -251,8 +248,7 @@ footer a{margin:0 8px;color:var(--dim)}footer a:hover{color:var(--accent)}
 <div id="cookie" class="hidden">
   <p id="ck-text"></p>
   <div class="ca">
-    <button class="btn btn-ghost btn-sm" onclick="cookieChoose('necessary')" id="ck-nec"></button>
-    <button class="btn btn-primary btn-sm" onclick="cookieChoose('all')" id="ck-all"></button>
+    <button class="btn btn-primary btn-sm" onclick="cookieChoose('ok')" id="ck-ok"></button>
   </div>
 </div>
 <div id="toasts"></div>
@@ -272,7 +268,7 @@ footer a{margin:0 8px;color:var(--dim)}footer a:hover{color:var(--accent)}
 // >>> Tag scanning pages (?key=...&tag_id=...) are never covered.
 const MAINTENANCE_MODE = false;
 
-const API_URL    = 'https://script.google.com/macros/s/AKfycbxNvLZLkRtNFuPxnwCnIhE_1LCQKeGCC-XpjcTUMfIGU3VNtdMcpQnp1jyAwCF1vByk/exec';
+const API_URL    = 'https://script.google.com/macros/s/AKfycbyPLMBPGiqSDbeGdpwG94NOhi6vcu0gNhEiGmR66_OAJBLaNqgwCNnDzE3flOc9JA9q/exec';
 const POLICY_URL = 'https://praxifold.github.io/policy.txt';
 const REPORT_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSfBm7oA7_OsDzFm0fcYcIS47u1CxHvBDRCdMEw3IeYzRsCkrA/viewform?usp=header';
 const APPEAL_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSec24sYXhB-C3MrbTBKbCNhFwsGLY6xMoLRhkiRHp6DCX48bg/viewform?usp=header';
@@ -328,7 +324,7 @@ lt:{
   noTags:'Neturite priregistruotų pakabukų. Nuskenuokite pakabuko QR kodą arba priglauskite NFC, kad jį priregistruotumėte.',
   tagUrl:'Nuoroda',copy:'Kopijuoti',copied:'Nukopijuota!',
   statusActive:'Aktyvus',statusUnreg:'Neregistruotas',statusPending:'Laukia aktyvacijos',statusLost:'Pamestas / pavogtas',
-  search:'Ieškoti...',allTypes:'Visi tipai',petType:'Augintinis',keyType:'Raktas',
+  petType:'Augintinis',keyType:'Raktas',
   noStock:'Prekių nerasta.',
   material:'Medžiaga',color:'Spalva',price:'Kaina',technologies:'Technologijos',description:'Aprašymas',availability:'Prieinamumas',inStock:'Yra sandėlyje',outStock:'Šiuo metu nėra',
   typePetHint:'Skirtas augintinio apykaklei.',typeKeyHint:'Skirtas raktų pakabukui.',
@@ -376,8 +372,7 @@ lt:{
   loginToActivate:'Prisijungti ir aktyvuoti',
   activateBtn:'Aktyvuoti pakabuką',activationOk:'Pakabukas aktyvuotas!',
   roleCustomer:'Klientas',roleAdmin:'Administratorius',roleDev:'Kūrėjas',
-  cookieText:'Naudojame slapukus svetainės veikimui ir jūsų nustatymams prisiminti.',
-  acceptAll:'Sutikti su visais',necessaryOnly:'Tik būtini',
+  cookieText:'Naudojame naršyklės talpyklą ir vietinę saugyklą, kad užtikrintume sklandų veikimą. Nenaudojame reklaminių ar sekimo slapukų.',cookieOk:'Supratau',
   devUsers:'Vartotojai',devTags:'Pakabukai',devStock:'Prekės',
   purge:'Ištrinti suplanuotas paskyras',purged:'Ištrinta paskyrų:',
   devCreateTitle:'Sukurti vartotoją tiesiogiai',createUser:'Sukurti vartotoją',
@@ -414,12 +409,9 @@ lt:{
   lockedMsg:'Jūsų paskyra užrakinta: %d.',
   banMsg:'Jūsų paskyra užblokuota už mūsų naudojimo sąlygų pažeidimą',
   appeal:'Apskųsti sprendimą',
+  appealUsed:'Galima pateikti tik 1 apeliaciją. Jei jos dar nepateikėte, nuorodą vis dar rasite savo el. laiškuose. Apeliacijų spamas gali lemti apeliacijos atmetimą.',
   reasonAuto:'įtariama automatizacija',reasonDev:'kūrėjų įrankių piktnaudžiavimas',
-  botWarnTitle:'Automatizuoti įrankiai',
-  botWarnBody:'Automatizuoti įrankiai šioje svetainėje draudžiami. Pakartotiniai pažeidimai lems paskyros užrakinimą.',
-  botWarnRepeat:'Automatizuoti įrankiai draudžiami. Pakartotinis įspėjimas.',
-  autoOvTitle:'Aptikti automatizuoti įrankiai',
-  autoOvBody:'Aptikome automatizuotus įrankius, o tai pažeidžia mūsų naudojimo sąlygas. Pakartotiniai pažeidimai lems veiksmus prieš jūsų paskyrą.',
+  capTitle:'Patikra',capLabel:'Ar tikrai nesate robotas? Spustelėkite langelį',capFail:'Patikra nepavyko. Bandykite dar kartą.',
   ok:'Gerai',
 },
 en:{
@@ -466,7 +458,7 @@ en:{
   noTags:"No registered tags. Scan your tag's QR code or tap NFC to register it.",
   tagUrl:'Tag URL',copy:'Copy',copied:'Copied!',
   statusActive:'Active',statusUnreg:'Unregistered',statusPending:'Pending Activation',statusLost:'Lost / stolen',
-  search:'Search...',allTypes:'All types',petType:'Pet',keyType:'Key',
+  petType:'Pet',keyType:'Key',
   noStock:'No products found.',
   material:'Material',color:'Color',price:'Price',technologies:'Technologies',description:'Description',availability:'Availability',inStock:'In stock',outStock:'Currently unavailable',
   typePetHint:'Made for a pet collar.',typeKeyHint:'Made as a key tag.',
@@ -514,8 +506,7 @@ en:{
   loginToActivate:'Log in to activate',
   activateBtn:'Activate tag',activationOk:'Tag activated!',
   roleCustomer:'Customer',roleAdmin:'Admin',roleDev:'Developer',
-  cookieText:'We use cookies for site functionality and to remember your settings.',
-  acceptAll:'Accept all',necessaryOnly:'Necessary only',
+  cookieText:'We use browser cache and local storage to ensure a smooth experience. We do not use advertising or tracking cookies',cookieOk:'I understand',
   devUsers:'Users',devTags:'Tags',devStock:'Stock',
   purge:'Purge scheduled deletions',purged:'Deleted accounts:',
   devCreateTitle:'Create user directly',createUser:'Create user',
@@ -552,12 +543,9 @@ en:{
   lockedMsg:'Your account has been locked out for %d.',
   banMsg:'Your account has been banned for violating our terms of use',
   appeal:'Appeal the decision',
+  appealUsed:"Only 1 appeal can be submitted. If you haven't submitted it yet, you can still find the link in your emails. Spamming appeals can lead to rejection of the appeal.",
   reasonAuto:'suspected automation',reasonDev:'developer tools abuse',
-  botWarnTitle:'Automated tools',
-  botWarnBody:'Automated tools are not allowed on this site. Repeated violations will result in your account being locked.',
-  botWarnRepeat:'Automated tools are not allowed. Repeated warning.',
-  autoOvTitle:'Automated tools detected',
-  autoOvBody:'We detected automated tools, which violates our terms of use. Repeated offences will lead to action against your account.',
+  capTitle:'Quick check',capLabel:"Are you sure you're not a robot? Click the box",capFail:'Check failed. Please try again.',
   ok:'OK',
 }};
 
@@ -599,14 +587,8 @@ function nType(v){
   if(s.indexOf('pet')>=0||s.indexOf('augin')>=0) return 'Pet';
   return String(v).trim();
 }
-function itemType(i){
-  const ty=nType(i['Type']);
-  if(ty==='Pet'||ty==='Key') return ty;
-  const hay=norm([i['Name'],i['Description'],i['Product ID']].join(' '));
-  if(/key|rakt/.test(hay)) return 'Key';
-  if(/pet|augin|collar|antkakl|dog|suo|kat/.test(hay)) return 'Pet';
-  return ty;
-}
+/* stock Type is always lowercase 'pet' or 'key' */
+function itemType(i){ return String(i['Type']||'').trim().toLowerCase(); }
 function typeLbl(v){ return nType(v)==='Key'?t('keyType'):t('petType'); }
 function emgMax(model){ return model==='Pro'?150:100; }
 function maxTxt(n){ return t('maxChars').replace('%n',n); }
@@ -627,9 +609,15 @@ function reasonLabel(r){
   if(s.indexOf('developer')>=0||s.indexOf('devtools')>=0) return t('reasonDev');
   return '';
 }
+/* appeal link can be opened only once per browser */
+function appealHtml(){
+  if(LS.g('pxf_appeal')) return '<span style="opacity:.5;cursor:not-allowed">'+esc(t('appeal'))+'</span><br><small>'+esc(t('appealUsed'))+'</small>';
+  return '<a href="'+APPEAL_URL+'" target="_blank" rel="noopener" onclick="appealClicked(this)">'+esc(t('appeal'))+'</a>';
+}
+function appealClicked(a){ LS.s('pxf_appeal','1'); setTimeout(()=>{ a.outerHTML=appealHtml(); },150); }
 function banHtml(r){
   const rl=reasonLabel(r);
-  return esc(t('banMsg'))+(rl?' “'+esc(rl)+'”':'')+'. <a href="'+APPEAL_URL+'" target="_blank" rel="noopener">'+esc(t('appeal'))+'</a>';
+  return esc(t('banMsg'))+(rl?' “'+esc(rl)+'”':'')+'. '+appealHtml();
 }
 function em(r){
   if(r&&r.code==='ACCOUNT_LOCKED'&&r.lockUntil) return lockText(r.lockUntil);
@@ -887,12 +875,12 @@ function hk(event,btnId){ if(event.key==='Enter'&&event.target.tagName!=='TEXTAR
 function togglePwVis(id,btn){ const el=document.getElementById(id); el.type=el.type==='password'?'text':'password'; btn.textContent=el.type==='password'?'👁':'🙈'; }
 function copyUrl(id){ const el=document.getElementById(id); if(!el) return; el.select(); try{document.execCommand('copy');}catch(_){} toast(t('copied'),'ok'); }
 
-function cookieChoose(m){ localStorage.setItem('pxf_cookie',m); document.getElementById('cookie').classList.add('hidden'); }
+/* ---------- Cookie / storage notice (shown once, remembered in local storage) ---------- */
+function cookieChoose(m){ LS.s('pxf_cookie',m); document.getElementById('cookie').classList.add('hidden'); }
 function initCookies(){
   document.getElementById('ck-text').textContent=t('cookieText');
-  document.getElementById('ck-nec').textContent=t('necessaryOnly');
-  document.getElementById('ck-all').textContent=t('acceptAll');
-  if(!localStorage.getItem('pxf_cookie')) document.getElementById('cookie').classList.remove('hidden');
+  document.getElementById('ck-ok').textContent=t('cookieOk');
+  if(!LS.g('pxf_cookie')) document.getElementById('cookie').classList.remove('hidden');
 }
 
 function getSmCooldown(tagId){ return Number(LS.g('pxf_sm_'+tagId)||0)>Date.now(); }
@@ -900,12 +888,10 @@ function setSmCooldown(tagId){ LS.s('pxf_sm_'+tagId,String(Date.now()+15000)); }
 function getEditCooldown(tagId){ const v=Number(LS.g('pxf_cool_'+tagId)||0); return v>Date.now()?v:0; }
 function setEditCooldown(tagId){ LS.s('pxf_cool_'+tagId,String(Date.now()+3600000)); }
 
-/* ================= VIOLATIONS: dev tools, bot motion, bot typing ================= */
+/* ================= VIOLATIONS: dev tools only ================= */
 const VL={
   _get(k,d){ try{ const v=JSON.parse(LS.g(k)||'null'); return v===null?d:v; }catch(_){ return d; } },
   _set(k,v){ LS.s(k,JSON.stringify(v)); },
-  /* push "now" to a timestamp list (30-day window) and return how many are in it */
-  bump(k){ const c=Date.now()-DAY30; const l=(this._get(k,[])).filter(x=>x>c); l.push(Date.now()); this._set(k,l); return l.length; },
   clear(k){ LS.r(k); },
   /* logged in -> report now; logged out -> remember, report after the next successful login */
   async report(kind,count){
@@ -917,7 +903,7 @@ const VL={
     const p=this._get('pxf_pend',{}); const kinds=Object.keys(p);
     if(!kinds.length||!SM.ok) return;
     LS.r('pxf_pend');
-    for(const k of kinds){ if(!SM.ok) break; await API.call('reportViolation',{kind:k,count:p[k]}); }
+    for(const k of kinds){ if(!SM.ok) break; if(k!=='devtools') continue; await API.call('reportViolation',{kind:k,count:p[k]}); }
   }
 };
 
@@ -966,23 +952,78 @@ function initDevBlock(){
     const blocked=e.key==='F12'||(e.ctrlKey&&e.shiftKey&&['I','J','C','K'].includes(e.key.toUpperCase()))||(e.ctrlKey&&e.key.toLowerCase()==='u');
     if(blocked){e.preventDefault();guard();}
   });
+  /* superhuman click speed: 10+ clicks within 500 ms across at least 2 different buttons -> captcha (desktop and mobile) */
   let clicks=[];
-  document.addEventListener('click',()=>{
-    const now=Date.now(); clicks.push(now); clicks=clicks.filter(x=>now-x<500);
-    if(clicks.length>=10){ clicks=[]; MG.violate(); }
+  document.addEventListener('click',e=>{
+    if(CAP.open) return;
+    const b=e.target.closest&&e.target.closest('button,a,input,select,.tab,.pcard'); if(!b) return;
+    const now=Date.now(); clicks.push([now,b]); clicks=clicks.filter(x=>now-x[0]<500);
+    if(clicks.length>=10&&new Set(clicks.map(x=>x[1])).size>=2){ clicks=[]; CAP.show(); }
   },true);
 }
 
-/* --- automated mouse (perfectly straight, evenly spaced movement) --- */
+/* ================= BOT CHECK: DIY captcha (no lockouts, no bans) ================= */
+const CAP={
+  open:false,pts:[],shown:0,
+  skip(){ return Number(LS.g('pxf_cap')||0)>Date.now(); },
+  coarse(){ try{ return matchMedia('(pointer:coarse)').matches; }catch(_){ return false; } },
+  /* perfectly straight line + perfectly even speed = bot */
+  looksBot(raw){
+    const p=[]; raw.forEach(q=>{ const l=p[p.length-1]; if(!l||l[0]!==q[0]||l[1]!==q[1]) p.push(q); });
+    if(p.length<8) return false;                       // too little data (accessibility tools, trackpad taps) -> pass
+    const a=p[0],b=p[p.length-1],dx=b[0]-a[0],dy=b[1]-a[1],len=Math.hypot(dx,dy);
+    if(len<60) return false;
+    let maxDev=0; const steps=[];
+    for(let i=1;i<p.length;i++){
+      const dev=Math.abs(dy*(p[i][0]-a[0])-dx*(p[i][1]-a[1]))/len;
+      if(dev>maxDev) maxDev=dev;
+      steps.push(Math.hypot(p[i][0]-p[i-1][0],p[i][1]-p[i-1][1]));
+    }
+    const mean=steps.reduce((x,y)=>x+y,0)/steps.length; if(!mean) return false;
+    const sd=Math.sqrt(steps.reduce((x,y)=>x+(y-mean)*(y-mean),0)/steps.length);
+    return maxDev<=1.2&&sd/mean<0.2;
+  },
+  show(){
+    if(this.open||this.skip()) return;
+    this.open=true; this.pts=[]; this.shown=Date.now();
+    const blockers=Array.from(document.querySelectorAll('header,main,footer,#modal-root,#cookie,#ai-fab'));
+    blockers.forEach(el=>{ el.inert=true; });
+    const d=document.createElement('div'); d.id='cap-ov'; d.className='ov';
+    d.innerHTML='<div class="ov-box"><h3>🤖 '+esc(t('capTitle'))+'</h3>'+
+      '<label class="inline" style="justify-content:center;align-items:center;font-size:16px"><input type="checkbox" id="cap-box" style="transform:scale(1.5);margin-right:8px"> '+esc(t('capLabel'))+'</label>'+
+      '<div id="cap-msg" style="margin-top:12px"></div></div>';
+    document.body.appendChild(d);
+    const box=document.getElementById('cap-box');
+    box.addEventListener('click',e=>{
+      const dt=Date.now()-this.shown;
+      let ok=true;
+      if(!e.isTrusted) ok=false;
+      else if(this.coarse()){ if(dt<1000) ok=false; }                    // mobile: box clicked in under 1 s
+      else if(e.detail!==0&&this.looksBot(this.pts)) ok=false;          // desktop: keyboard activation (detail 0) always passes
+      if(ok){
+        LS.s('pxf_cap',String(Date.now()+10*60*1000));                   // no mouse checks for 10 min
+        blockers.forEach(el=>{ el.inert=false; }); d.remove(); this.open=false;
+      } else {
+        box.checked=false; this.pts=[]; this.shown=Date.now();
+        document.getElementById('cap-msg').innerHTML=alertHtml('error',esc(t('capFail')));
+      }
+    });
+  }
+};
+
+/* --- automated mouse watcher (perfectly straight, evenly spaced movement) -> shows the captcha --- */
 const MG={
-  pts:[],lastV:0,
+  pts:[],
   init(){
-    document.addEventListener('mousemove',e=>{ if(this.pts.length<400) this.pts.push([e.clientX,e.clientY]); },{passive:true});
+    document.addEventListener('mousemove',e=>{
+      if(CAP.open){ if(CAP.pts.length<300) CAP.pts.push([e.clientX,e.clientY]); return; }
+      if(this.pts.length<400) this.pts.push([e.clientX,e.clientY]);
+    },{passive:true});
     setInterval(()=>this.tick(),20000);
   },
   tick(){
     const raw=this.pts; this.pts=[];
-    if(document.hidden||raw.length<12) return;
+    if(document.hidden||raw.length<12||CAP.open||CAP.skip()) return;
     const p=[]; raw.forEach(q=>{ const l=p[p.length-1]; if(!l||l[0]!==q[0]||l[1]!==q[1]) p.push(q); });
     if(p.length<12) return;
     const a=p[0],b=p[p.length-1],dx=b[0]-a[0],dy=b[1]-a[1],len=Math.hypot(dx,dy);
@@ -995,63 +1036,7 @@ const MG={
     }
     const mean=steps.reduce((x,y)=>x+y,0)/steps.length; if(!mean) return;
     const sd=Math.sqrt(steps.reduce((x,y)=>x+(y-mean)*(y-mean),0)/steps.length);
-    if(maxDev<=0.8&&sd/mean<0.2) this.violate();
-  },
-  violate(){
-    const now=Date.now(); if(now-this.lastV<3000) return; this.lastV=now;
-    if(!VL._get('pxf_bmw',false)){
-      VL._set('pxf_bmw',true);
-      modal(`<h3>⚠️ ${esc(t('botWarnTitle'))}</h3><p style="line-height:1.6;color:var(--dim)">${esc(t('botWarnBody'))}</p>
-        <div class="modal-btns"><button class="btn btn-primary btn-sm" onclick="closeModal()">${esc(t('ok'))}</button></div>`);
-      return;
-    }
-    const n=VL.bump('pxf_bmv');
-    if(n>=2){ VL.clear('pxf_bmv'); VL.report('bot_motion',1); }
-    else toast(t('botWarnRepeat'),'error');
-  }
-};
-
-/* --- impossible typing speed --- */
-function showAutoOverlay(){
-  if(document.getElementById('auto-ov')) return;
-  const blockers=Array.from(document.querySelectorAll('header,main,footer,#modal-root,#cookie,#ai-fab'));
-  blockers.forEach(el=>{ el.inert=true; });
-  const d=document.createElement('div'); d.id='auto-ov'; d.className='ov';
-  d.innerHTML='<div class="ov-box"><h3>⚠️ '+esc(t('autoOvTitle'))+'</h3><p>'+esc(t('autoOvBody'))+'</p><button class="btn btn-primary" id="auto-ok">'+esc(t('ok'))+'</button></div>';
-  document.body.appendChild(d);
-  const close=()=>{ blockers.forEach(el=>{ el.inert=false; }); d.remove(); };
-  document.getElementById('auto-ok').onclick=close;
-  d.addEventListener('click',e=>{ if(e.target===d) close(); });
-}
-const TG={
-  run:0,lastT:0,lastEl:null,lastTrig:0,
-  init(){
-    const isField=el=>el&&(el.tagName==='INPUT'||el.tagName==='TEXTAREA');
-    document.addEventListener('keydown',e=>{
-      const el=e.target;
-      if(!isField(el)||e.repeat||e.isComposing||!e.key||e.key.length!==1) return;
-      const now=e.timeStamp;
-      if(this.lastEl===el&&now-this.lastT<6) this.run++; else this.run=1;
-      this.lastEl=el; this.lastT=now;
-      if(this.run>=12) this.trigger(el);
-    },true);
-    document.addEventListener('input',e=>{
-      const el=e.target;
-      if(!isField(el)) return;
-      if(e.inputType==='insertText'&&typeof e.data==='string'&&e.data.length>=20) this.trigger(el);
-    },true);
-  },
-  trigger(el){
-    const now=Date.now();
-    if(document.getElementById('auto-ov')||now-this.lastTrig<2000) return;
-    this.lastTrig=now; this.run=0;
-    try{ el.value=''; }catch(_){}
-    const n=VL.bump('pxf_bt');
-    if(n>=3){
-      VL.clear('pxf_bt');
-      VL.report('bot_typing',1);
-      if(!SM.ok) showAutoOverlay();
-    } else showAutoOverlay();
+    if(maxDev<=0.8&&sd/mean<0.2) CAP.show();
   }
 };
 
@@ -1126,6 +1111,7 @@ const State={view:'landing',_tagResult:null,_tagParams:null,_cachedAt:null,_regM
 function navigate(v){ if(v!=='login') State._flash=null; State.view=v; render(); }
 
 function render(){
+  initCookies();
   renderNav();
   document.getElementById('fl-report').textContent=t('report');
   const app=document.getElementById('app');
@@ -1378,33 +1364,17 @@ function getStockCache(){
 }
 async function renderCatalog(){
   const app=document.getElementById('app');
-  app.innerHTML=`<h2 style="margin-bottom:16px">${t('catalog')}</h2>
-    <div class="cat-ctrls">
-      <input id="cs" placeholder="${t('search')}" oninput="filterCatalog()" onkeyup="filterCatalog()">
-      <select id="cf" onchange="filterCatalog()">
-        <option value="">${t('allTypes')}</option>
-        <option value="Pet">${t('petType')}</option>
-        <option value="Key">${t('keyType')}</option>
-      </select>
-    </div>
-    <div id="cg" class="catalog-grid"><p class="muted">${t('loading')}</p></div>`;
+  app.innerHTML=`<h2 style="margin-bottom:16px">${t('catalog')}</h2><div id="cg" class="catalog-grid"><p class="muted">${t('loading')}</p></div>`;
   if(!State._stock) State._stock=getStockCache();
   if(!State._stock){
     const r=await API.pub({action:'stock'});
     if(r&&r.success){ State._stock=r.items||[]; LS.s('pxf_stock',JSON.stringify({t:Date.now(),items:State._stock})); }
     else { const g=document.getElementById('cg'); if(g) g.innerHTML=`<p class="muted">${esc(em(r))}</p>`; return; }
   }
-  filterCatalog();
+  drawCatalog();
 }
-function filterCatalog(){
-  const s=norm(document.getElementById('cs')?.value||''), f=document.getElementById('cf')?.value||'';
-  const tokens=s.split(/\s+/).filter(Boolean);
-  const items=(State._stock||[]).filter(i=>{
-    if(f&&itemType(i)!==f) return false;
-    if(!tokens.length) return true;
-    const hay=norm([i['Name'],i['Material'],i['Color'],i['Model'],i['Technologies'],i['Description'],i['Product ID'],typeLbl(itemType(i)),itemType(i)].map(v=>v===undefined||v===null?'':v).join(' '));
-    return tokens.every(tk=>hay.indexOf(tk)>=0);
-  });
+function drawCatalog(){
+  const items=State._stock||[];
   State._shown=items;
   const g=document.getElementById('cg'); if(!g) return;
   if(!items.length){g.innerHTML=`<p class="muted">${t('noStock')}</p>`;return;}
@@ -1432,7 +1402,7 @@ function openProduct(idx){
   const ty=itemType(p);
   const hasStock=p['Stock Quantity']!==undefined&&p['Stock Quantity']!==null&&String(p['Stock Quantity'])!=='';
   const rows=[
-    [t('type'),typeLbl(ty),ty==='Key'?t('typeKeyHint'):t('typePetHint')],
+    [t('type'),typeLbl(ty),ty==='key'?t('typeKeyHint'):t('typePetHint')],
     [t('material'),p['Material'],''],
     [t('color'),p['Color'],''],
     [t('price'),p['Price']!==undefined&&p['Price']!==''?'€'+p['Price']:'',''],
@@ -2115,7 +2085,6 @@ async function init(){
     return;
   }
   initCookies();
-  TG.init();
   MG.init();
   SM.load();
   /* cached ban / lockout for the stored session -> log out locally, no server call */
