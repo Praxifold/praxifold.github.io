@@ -17,19 +17,22 @@ h2,h3{font-weight:700;letter-spacing:-.02em}
 .card+.card{margin-top:14px}
 input,select,textarea{width:100%;background:rgba(255,255,255,.04);border:1px solid var(--border);color:var(--text);border-radius:8px;padding:10px 13px;font-size:14px;font-family:var(--font);margin-top:4px;transition:border-color .15s,box-shadow .15s}
 input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(64,128,255,.18)}
+input:disabled,select:disabled,textarea:disabled{opacity:.55;cursor:not-allowed}
 select option{background:var(--panel2)}
 textarea{resize:vertical;min-height:70px}
 label{display:block;font-size:12px;color:var(--dim);margin-top:12px;font-weight:500;letter-spacing:.02em}
 label.inline{display:flex;align-items:flex-start;gap:8px;font-size:14px;color:var(--text);margin-top:14px;cursor:pointer;font-weight:400;letter-spacing:0}
 label.inline input[type=checkbox]{width:auto;margin:2px 0 0;flex-shrink:0}
 .field{margin-bottom:2px}
+.req{color:#fca5a5;margin-left:2px}
 .pw-wrap{position:relative;margin-top:4px}
 .pw-wrap input{margin-top:0;padding-right:42px}
 .pw-eye{position:absolute;right:10px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;color:var(--dim);padding:4px;font-size:15px;line-height:1;transition:color .15s}
 .pw-eye:hover{color:var(--text)}
 .btn{border:none;border-radius:8px;padding:10px 18px;font-size:14px;font-weight:600;cursor:pointer;transition:opacity .12s,transform .1s,background .15s;font-family:var(--font)}
 .btn:active{transform:scale(.97)}
-.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.btn:disabled{opacity:.6;cursor:not-allowed;transform:none}
+.btn .sub{display:block;font-size:11px;font-weight:400;opacity:.85;margin-top:2px}
 .btn-primary{background:var(--accent);color:#fff}
 .btn-primary:hover:not(:disabled){background:var(--accent2)}
 .btn-ghost{background:transparent;color:var(--text);border:1px solid var(--border)}
@@ -38,9 +41,11 @@ label.inline input[type=checkbox]{width:auto;margin:2px 0 0;flex-shrink:0}
 .btn-danger:hover:not(:disabled){opacity:.88}
 .btn-sm{padding:6px 13px;font-size:13px}
 .btn-block{width:100%;margin-top:14px}
+.busy a{pointer-events:none;opacity:.5}
 .mini-spin{display:inline-block;width:13px;height:13px;border:2px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:rot .7s linear infinite;vertical-align:-2px;margin-right:7px}
 @keyframes rot{to{transform:rotate(360deg)}}
-.alert{padding:11px 14px;border-radius:8px;font-size:14px;margin:10px 0}
+.alert{padding:11px 14px;border-radius:8px;font-size:14px;margin:10px 0;line-height:1.5}
+.alert a{text-decoration:underline}
 .alert-error{background:rgba(229,62,62,.12);border:1px solid rgba(229,62,62,.4);color:#fca5a5}
 .alert-ok{background:rgba(56,161,105,.12);border:1px solid rgba(56,161,105,.4);color:#86efac}
 .alert-info{background:rgba(64,128,255,.1);border:1px solid rgba(64,128,255,.35);color:#93c5fd}
@@ -134,6 +139,10 @@ footer a{margin:0 8px;color:var(--dim)}footer a:hover{color:var(--accent)}
 #maint .lang-toggle{position:absolute;top:16px;right:16px}
 #dev-warn{position:fixed;top:64px;left:50%;transform:translateX(-50%);background:#7f1d1d;color:#fca5a5;border:1px solid #ef4444;padding:11px 20px;border-radius:8px;z-index:95;font-size:14px;animation:fi .2s ease;max-width:340px;text-align:center}
 .opt-hint{font-size:11px;color:var(--dim);font-weight:400;margin-left:4px;font-style:italic}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.9);z-index:300;display:flex;align-items:center;justify-content:center;padding:16px;backdrop-filter:blur(4px)}
+.ov-box{background:var(--panel2);border:1px solid var(--danger);border-radius:var(--r);padding:26px;max-width:460px;width:100%;text-align:center}
+.ov-box h3{color:#fca5a5;margin-bottom:12px}
+.ov-box p{font-size:15px;line-height:1.6;margin-bottom:18px}
 #ai-fab{position:fixed;bottom:28px;right:22px;z-index:50;display:flex;align-items:flex-end;gap:9px}
 .ai-info-btn{width:26px;height:26px;border-radius:50%;border:1px solid var(--border);background:var(--panel);cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--dim);font-size:12px;font-style:italic;font-weight:700;flex-shrink:0;margin-bottom:19px;transition:border-color .15s,color .15s;position:relative}
 .ai-info-btn:hover{border-color:var(--accent);color:var(--accent)}
@@ -263,12 +272,16 @@ footer a{margin:0 8px;color:var(--dim)}footer a:hover{color:var(--accent)}
 // >>> Tag scanning pages (?key=...&tag_id=...) are never covered.
 const MAINTENANCE_MODE = false;
 
-const API_URL    = 'https://script.google.com/macros/s/AKfycbyNTxFqgFopvcxs94Urfr5WuzSUeloRkHtHYnDHoGHXjr6xLSSvMliqSwijTqhof-M/exec';
+const API_URL    = 'https://script.google.com/macros/s/AKfycbxNvLZLkRtNFuPxnwCnIhE_1LCQKeGCC-XpjcTUMfIGU3VNtdMcpQnp1jyAwCF1vByk/exec';
 const POLICY_URL = 'https://praxifold.github.io/policy.txt';
 const REPORT_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSfBm7oA7_OsDzFm0fcYcIS47u1CxHvBDRCdMEw3IeYzRsCkrA/viewform?usp=header';
+const APPEAL_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSec24sYXhB-C3MrbTBKbCNhFwsGLY6xMoLRhkiRHp6DCX48bg/viewform?usp=header';
 const ORIGIN     = 'https://praxifold.github.io';
 const SESSION_TTL = 20*60*1000;
 const TAG_CACHE_TTL = 24*60*60*1000;
+const STOCK_TTL = 10*60*1000;
+const BAN_CACHE_TTL = 24*60*60*1000;
+const DAY30 = 30*24*60*60*1000;
 
 const TR = {
 lt:{
@@ -328,7 +341,7 @@ lt:{
   newPassword:'Naujas slaptažodis',updatePw:'Atnaujinti slaptažodį',
   dangerZone:'Pavojinga zona',
   deleteAccount:'Ištrinti paskyrą',
-  deleteAccountHint:'Paskyra bus ištrinta po 1 mėnesio. Per tą laikotarpį galite atšaukti.',
+  deleteAccountHint:'Paskyra bus ištrinta po 1 mėnesio. Būsite atjungti; per tą laikotarpį ištrynimą galėsite atšaukti prisijungę.',
   confirmDelete:'Patvirtinti ištrynimą',cancelDeletion:'Atšaukti ištrynimą',
   deletionScheduled:'Paskyra suplanuota ištrinti:',
   generateTag:'Generuoti naują pakabuką',generate:'Generuoti',
@@ -387,10 +400,27 @@ lt:{
   scanLang:'Kalba',
   maintMsg:'Praxifold tvarkosi, atsiprašome už nepatogumus. Pakabukų skaitymas vis dar veikia.',
   devWarn1Title:'Kūrėjų įrankiai',
-  devWarn2Title:'Pakartotinis pažeidimas',
   devWarn3Notice:'Pažeidimas užregistruotas jūsų paskyroje.',
-  devBanned:'Jūsų paskyra užblokuota. Susisiekite su palaikymo tarnyba. / Your account has been banned. Please contact support.',
-  devRepeat:'Pakartotiniai pažeidimai gali lemti veiksmus prieš jūsų paskyrą.',
+  devRepeat:'Pakartotiniai pažeidimai lems paskyros užblokavimą.',
+  somethingWrong:'Kažkas atrodo neteisinga.',
+  fillAll:'Užpildykite visus laukus.',
+  fillReq:'Užpildykite visus privalomus laukus (pažymėti *).',
+  reqHint:'* privalomas laukas',
+  loggingIn:'Prisijungiama...',registering:'Kuriama paskyra...',working:'Vykdoma...',
+  usually20:'Paprastai užtrunka apie 20 sek.',
+  delSchedLogin:'Jūsų paskyra suplanuota ištrinti. Jei norite atšaukti ištrynimą, spauskite čia:',
+  deletionDone:'Ištrynimo prašymas priimtas. Buvote atjungti.',
+  deletionCancelled:'Ištrynimas atšauktas.',
+  lockedMsg:'Jūsų paskyra užrakinta: %d.',
+  banMsg:'Jūsų paskyra užblokuota už mūsų naudojimo sąlygų pažeidimą',
+  appeal:'Apskųsti sprendimą',
+  reasonAuto:'įtariama automatizacija',reasonDev:'kūrėjų įrankių piktnaudžiavimas',
+  botWarnTitle:'Automatizuoti įrankiai',
+  botWarnBody:'Automatizuoti įrankiai šioje svetainėje draudžiami. Pakartotiniai pažeidimai lems paskyros užrakinimą.',
+  botWarnRepeat:'Automatizuoti įrankiai draudžiami. Pakartotinis įspėjimas.',
+  autoOvTitle:'Aptikti automatizuoti įrankiai',
+  autoOvBody:'Aptikome automatizuotus įrankius, o tai pažeidžia mūsų naudojimo sąlygas. Pakartotiniai pažeidimai lems veiksmus prieš jūsų paskyrą.',
+  ok:'Gerai',
 },
 en:{
   login:'Log in',register:'Register',logout:'Log out',
@@ -449,7 +479,7 @@ en:{
   newPassword:'New password',updatePw:'Update password',
   dangerZone:'Danger zone',
   deleteAccount:'Delete account',
-  deleteAccountHint:'Account will be deleted in 1 month. You can cancel during this window.',
+  deleteAccountHint:'Account will be deleted in 1 month. You will be logged out; you can cancel the deletion by logging in during that window.',
   confirmDelete:'Confirm deletion',cancelDeletion:'Cancel deletion',
   deletionScheduled:'Account deletion scheduled:',
   generateTag:'Generate new tag',generate:'Generate',
@@ -508,15 +538,33 @@ en:{
   scanLang:'Language',
   maintMsg:'Praxifold is cleaning up, sorry for any inconvenience. Tag reading will still work.',
   devWarn1Title:'Developer Tools',
-  devWarn2Title:'Repeated Violation',
   devWarn3Notice:'A violation has been recorded on your account.',
-  devBanned:'Jūsų paskyra užblokuota. Susisiekite su palaikymo tarnyba. / Your account has been banned. Please contact support.',
-  devRepeat:'Repeated violations may result in action against your account.',
+  devRepeat:'Repeated violations will result in your account being banned.',
+  somethingWrong:'Something looks wrong.',
+  fillAll:'Fill all fields.',
+  fillReq:'Fill in all required fields (marked *).',
+  reqHint:'* required field',
+  loggingIn:'Logging in...',registering:'Creating account...',working:'Working...',
+  usually20:'Usually takes about 20 seconds.',
+  delSchedLogin:'Your account is scheduled for deletion. If you would wish to cancel, click here:',
+  deletionDone:'Deletion requested. You have been logged out.',
+  deletionCancelled:'Deletion cancelled.',
+  lockedMsg:'Your account has been locked out for %d.',
+  banMsg:'Your account has been banned for violating our terms of use',
+  appeal:'Appeal the decision',
+  reasonAuto:'suspected automation',reasonDev:'developer tools abuse',
+  botWarnTitle:'Automated tools',
+  botWarnBody:'Automated tools are not allowed on this site. Repeated violations will result in your account being locked.',
+  botWarnRepeat:'Automated tools are not allowed. Repeated warning.',
+  autoOvTitle:'Automated tools detected',
+  autoOvBody:'We detected automated tools, which violates our terms of use. Repeated offences will lead to action against your account.',
+  ok:'OK',
 }};
 
 const ERRS = {
   ACCOUNT_BLOCKED:{lt:'Paskyra užblokuota. Susisiekite su palaikymo komanda.',en:'Account blocked. Contact support.'},
   ACCOUNT_LOCKED:{lt:'Paskyra laikinai užrakinta. Bandykite vėliau.',en:'Account temporarily locked. Try again later.'},
+  ACCOUNT_BANNED:{lt:'Paskyra užblokuota.',en:'Account banned.'},
   ACCOUNT_PENDING:{lt:'Paskyra dar nenustatyta. Patikrinkite el. paštą.',en:'Account not set up. Check your email.'},
   ALREADY_REG:{lt:'Pakabukas jau priregistruotas.',en:'Tag already registered.'},
   BAD_EMAIL:{lt:'Neteisingas el. pašto formatas.',en:'Invalid email format.'},
@@ -530,6 +578,7 @@ const ERRS = {
   LOST:{lt:'Šis pakabukas pažymėtas kaip pamestas.',en:'This tag is marked as lost.'},
   MAIL_FAILED:{lt:'Nepavyko išsiųsti laiško.',en:'Failed to send email.'},
   MISSING:{lt:'Užpildykite visus laukus.',en:'Fill all fields.'},
+  MISSING_REQ:{lt:'Užpildykite visus privalomus laukus (pažymėti *).',en:'Fill in all required fields (marked *).'},
   NEEDS_ACT:{lt:'Pirmiausia aktyvuokite pakabuką.',en:'Activate this tag first.'},
   NOT_FOUND:{lt:'Įrašas nerastas.',en:'Record not found.'},
   POLICY:{lt:'Turite sutikti su privatumo politika.',en:'You must accept the Privacy Policy.'},
@@ -540,18 +589,53 @@ const ERRS = {
 
 let L = localStorage.getItem('pxf_lang')||'lt';
 function t(k){ return TR[L][k]!==undefined?TR[L][k]:(TR.lt[k]||k); }
-function em(r){ return (r&&r.code&&ERRS[r.code]&&ERRS[r.code][L])||(r&&r.message)||t('networkError'); }
 function esc(s){ return String(s===null||s===undefined?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 function setLang(l){ L=l; localStorage.setItem('pxf_lang',l); render(); if(!document.getElementById('maint').classList.contains('hidden')) showMaint(); }
+function norm(s){ return String(s===null||s===undefined?'':s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim(); }
 function nType(v){
-  const s=String(v||'').trim().toLowerCase();
-  if(['key','keys','raktas','raktai','raktų'].includes(s)) return 'Key';
-  if(['pet','pets','augintinis','augintiniai'].includes(s)) return 'Pet';
-  return String(v||'').trim();
+  const s=norm(v);
+  if(!s) return '';
+  if(s.indexOf('key')>=0||s.indexOf('rakt')>=0) return 'Key';
+  if(s.indexOf('pet')>=0||s.indexOf('augin')>=0) return 'Pet';
+  return String(v).trim();
+}
+function itemType(i){
+  const ty=nType(i['Type']);
+  if(ty==='Pet'||ty==='Key') return ty;
+  const hay=norm([i['Name'],i['Description'],i['Product ID']].join(' '));
+  if(/key|rakt/.test(hay)) return 'Key';
+  if(/pet|augin|collar|antkakl|dog|suo|kat/.test(hay)) return 'Pet';
+  return ty;
 }
 function typeLbl(v){ return nType(v)==='Key'?t('keyType'):t('petType'); }
 function emgMax(model){ return model==='Pro'?150:100; }
 function maxTxt(n){ return t('maxChars').replace('%n',n); }
+function isEmail(s){ return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s); }
+function strongPw(s){ return s.length>=10&&/[a-z]/.test(s)&&/[A-Z]/.test(s)&&/[0-9]/.test(s); }
+
+function fmtDur(ms){
+  let h=Math.floor(ms/3600000), m=Math.ceil((ms%3600000)/60000);
+  if(m>=60){h++;m=0;}
+  if(h<=0&&m<=0) m=1;
+  if(h>0) return m?(h+' h '+m+' min'):(h+' h');
+  return m+' min';
+}
+function lockText(until){ return t('lockedMsg').replace('%d',fmtDur(until-Date.now())); }
+function reasonLabel(r){
+  const s=String(r||'').toLowerCase();
+  if(s.indexOf('automat')>=0) return t('reasonAuto');
+  if(s.indexOf('developer')>=0||s.indexOf('devtools')>=0) return t('reasonDev');
+  return '';
+}
+function banHtml(r){
+  const rl=reasonLabel(r);
+  return esc(t('banMsg'))+(rl?' “'+esc(rl)+'”':'')+'. <a href="'+APPEAL_URL+'" target="_blank" rel="noopener">'+esc(t('appeal'))+'</a>';
+}
+function em(r){
+  if(r&&r.code==='ACCOUNT_LOCKED'&&r.lockUntil) return lockText(r.lockUntil);
+  if(r&&r.code==='ACCOUNT_BANNED') return t('banMsg')+'.';
+  return (r&&r.code&&ERRS[r.code]&&ERRS[r.code][L])||(r&&r.message)||t('networkError');
+}
 
 (function(){
   const texts={lt:['Iššifruojama...','Tikrinami duomenys...','Tikrinami raktai...','Jungiamasi...'],en:['Decrypting...','Double checking data...','Verifying keys...','Connecting...']};
@@ -592,6 +676,50 @@ async function decPay(kh,enc){
 
 const LS={g:k=>{try{return localStorage.getItem(k);}catch(_){return null;}},s:(k,v)=>{try{localStorage.setItem(k,v);}catch(_){}},r:k=>{try{localStorage.removeItem(k);}catch(_){}}};
 
+/* Remove everything user-specific from this browser (session, tag cache, cooldowns). Lock/ban caches stay. */
+function wipeUserData(){
+  SM.clear();
+  try{ Object.keys(localStorage).forEach(k=>{ if(/^pxf_(tc|cool|sm)_/.test(k)) localStorage.removeItem(k); }); }catch(_){}
+  State._dash=null;
+}
+
+/* ---------- Lock / ban cache (per email, mirrors the server) ---------- */
+const Guard={
+  k(kind,email){ return 'pxf_'+kind+'_'+String(email||'').trim().toLowerCase(); },
+  setLock(email,until){ if(email&&until) LS.s(this.k('lk',email),String(until)); },
+  setBan(email,reason){ if(email) LS.s(this.k('bn',email),JSON.stringify({t:Date.now(),r:reason||''})); },
+  cached(email){
+    if(!email) return null;
+    let b=null; try{ b=JSON.parse(LS.g(this.k('bn',email))||'null'); }catch(_){}
+    if(b){ if(Date.now()-b.t<BAN_CACHE_TTL) return {kind:'ban',reason:b.r}; LS.r(this.k('bn',email)); }
+    const lk=Number(LS.g(this.k('lk',email))||0);
+    if(lk){ if(lk>Date.now()) return {kind:'lock',until:lk}; LS.r(this.k('lk',email)); }   // timer over: clear only the lock cache
+    return null;
+  },
+  /* server told us (inside the single decoded response) that the account is locked/banned */
+  applyServer(email,r){
+    email=email||SM.email;
+    const f=r.code==='ACCOUNT_BANNED'?{kind:'ban',reason:r.banReason||''}:{kind:'lock',until:r.lockUntil};
+    if(f.kind==='ban') this.setBan(email,f.reason); else this.setLock(email,f.until);
+    wipeUserData();
+    State._flash=f;
+    navigate('login');
+  }
+};
+function alertHtml(type,html){ return '<div class="alert alert-'+(type==='ok'?'ok':type==='info'?'info':'error')+'">'+html+'</div>'; }
+function descHtml(f){
+  if(!f) return '';
+  if(f.kind==='ban') return banHtml(f.reason);
+  if(f.kind==='lock') return esc(lockText(f.until));
+  if(f.kind==='info') return esc(t(f.key));
+  return '';
+}
+function flashHtml(){
+  const f=State._flash; if(!f) return '';
+  if(f.kind==='lock'&&f.until<=Date.now()){ State._flash=null; return ''; }
+  return alertHtml(f.kind==='info'?'info':'error',descHtml(f));
+}
+
 const SM={
   at:null,rt:null,ek:null,email:null,fullName:null,role:null,userId:null,_t:null,_expired:false,
   load(){
@@ -622,12 +750,14 @@ const SM={
   _sched(){ clearTimeout(this._t); this._t=setTimeout(()=>this._ref(), 18*60*1000); },
   async _ref(){
     if(!this.rt||!this.email) return;
+    const mail=this.email;
     try{
       const r=await fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'refreshSession',payload:{refreshToken:this.rt,email:this.email},_origin:ORIGIN})});
       const raw=await r.json();
       let d=raw;
       if(raw.enc&&this.ek){ try{ const dec=await decPay(this.ek,raw.enc); d=Object.assign({},raw,dec); delete d.enc; }catch(_){} }
       if(d.success){this.save(d);}
+      else if(d.code==='ACCOUNT_LOCKED'||d.code==='ACCOUNT_BANNED'){Guard.applyServer(mail,d);}
       else if(d.code==='SESSION_REVOKED'||d.code==='SESSION_EXPIRED'){this.clear();navigate('login');toast(t('sessionExpired'),'error');}
       else{this._sched();}
     }catch(_){this._sched();}
@@ -651,7 +781,7 @@ const SM={
   get isDev()  { return this.role==='developer'; }
 };
 
-const SENS_REQ = new Set(['email','key','tagId','token','setupToken','code','oldPassword','newPassword','adminPassword','targetEmail','deletionCode','refreshToken','password','alertEmail','streetAddress','additionalEmail']);
+const SENS_REQ = new Set(['email','key','tagId','token','setupToken','code','oldPassword','newPassword','adminPassword','targetEmail','deletionCode','refreshToken','password','alertEmail','streetAddress','additionalEmail','cancelToken']);
 const SENS_FIELDS = new Set(['Alert Email','Street Address','Additional Email','Notes']);
 
 const API={
@@ -662,7 +792,7 @@ const API={
       if(exp&&Date.now()>exp){
         SM._expired=true; SM.clear(); navigate('login');
         toast(t('sessionExpired'),'error');
-        return {success:false,code:'SESSION_EXPIRED',message:t('sessionExpired')};
+        return {success:false,code:'SESSION_EXPIRED',message:t('sessionExpired'),handled:true};
       }
     }
     const body={action,_origin:ORIGIN};
@@ -683,9 +813,10 @@ const API={
       body.payload=plain;
       if(Object.keys(sensitive).length) body.enc=await encPay(SM.ek,sensitive);
     } else {
-      if(SM.at) payload.accessToken=SM.at;
+      if(SM.at&&!raw) payload.accessToken=SM.at;
       body.payload=payload;
     }
+    const mail=SM.email;
     let data;
     try{
       const r=await fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)});
@@ -698,7 +829,11 @@ const API={
         delete data.enc;
       }catch(_){return {success:false,code:'DECRYPT',message:t('networkError')};}
     }
-    if(data.code==='SESSION_EXPIRED'||data.code==='SESSION_REVOKED'){SM.clear();navigate('login');toast(t('sessionExpired'),'error');}
+    /* lockout / ban arrived inside the one decoded response -> reject, wipe, log out (no extra calls) */
+    if(!raw&&(data.code==='ACCOUNT_LOCKED'||data.code==='ACCOUNT_BANNED')){
+      Guard.applyServer(mail,data); data.handled=true; return data;
+    }
+    if(data.code==='SESSION_EXPIRED'||data.code==='SESSION_REVOKED'){SM.clear();navigate('login');toast(t('sessionExpired'),'error');data.handled=true;}
     return data;
   },
   async pub(params){
@@ -714,6 +849,26 @@ async function withBtn(btn,fn){
   const orig=btn.textContent; btn.disabled=true; btn.textContent=t('loading');
   try{return await fn();}finally{btn.disabled=false;btn.textContent=orig;}
 }
+/* Locks EVERY field/button of the surrounding card while the server works and shows a live timer on the button. */
+async function withAuthBtn(btn,labelKey,fn){
+  const scope=btn.closest('.card')||document.getElementById('app');
+  const els=Array.from(scope.querySelectorAll('input,select,textarea,button'));
+  const prev=els.map(e=>e.disabled);
+  els.forEach(e=>{e.disabled=true;});
+  scope.classList.add('busy');
+  const orig=btn.innerHTML;
+  let s=0;
+  const draw=()=>{ btn.innerHTML='<span class="mini-spin"></span>'+esc(t(labelKey))+' · '+s+'s<span class="sub">'+esc(t('usually20'))+'</span>'; };
+  draw();
+  const iv=setInterval(()=>{s++;draw();},1000);
+  try{ return await fn(); }
+  finally{
+    clearInterval(iv);
+    els.forEach((e,i)=>{e.disabled=prev[i];});
+    scope.classList.remove('busy');
+    btn.innerHTML=orig;
+  }
+}
 function toast(msg,type='info'){
   const el=document.createElement('div');
   el.className='toast toast-'+(type==='error'?'error':type==='ok'?'ok':'info');
@@ -726,6 +881,7 @@ function modal(html,noClose,wide){
 }
 function closeModal(){ document.getElementById('modal-root').innerHTML=''; }
 function showAlert(id,msg,type='error'){ const e=document.getElementById(id); if(e) e.innerHTML=`<div class="alert alert-${type==='ok'?'ok':type==='info'?'info':'error'}">${esc(msg)}</div>`; }
+function showHtml(id,html,type='error'){ const e=document.getElementById(id); if(e) e.innerHTML=alertHtml(type,html); }
 function clearAlert(id){ const e=document.getElementById(id); if(e) e.innerHTML=''; }
 function hk(event,btnId){ if(event.key==='Enter'&&event.target.tagName!=='TEXTAREA'){event.preventDefault();document.getElementById(btnId)?.click();} }
 function togglePwVis(id,btn){ const el=document.getElementById(id); el.type=el.type==='password'?'text':'password'; btn.textContent=el.type==='password'?'👁':'🙈'; }
@@ -744,93 +900,55 @@ function setSmCooldown(tagId){ LS.s('pxf_sm_'+tagId,String(Date.now()+15000)); }
 function getEditCooldown(tagId){ const v=Number(LS.g('pxf_cool_'+tagId)||0); return v>Date.now()?v:0; }
 function setEditCooldown(tagId){ LS.s('pxf_cool_'+tagId,String(Date.now()+3600000)); }
 
+/* ================= VIOLATIONS: dev tools, bot motion, bot typing ================= */
+const VL={
+  _get(k,d){ try{ const v=JSON.parse(LS.g(k)||'null'); return v===null?d:v; }catch(_){ return d; } },
+  _set(k,v){ LS.s(k,JSON.stringify(v)); },
+  /* push "now" to a timestamp list (30-day window) and return how many are in it */
+  bump(k){ const c=Date.now()-DAY30; const l=(this._get(k,[])).filter(x=>x>c); l.push(Date.now()); this._set(k,l); return l.length; },
+  clear(k){ LS.r(k); },
+  /* logged in -> report now; logged out -> remember, report after the next successful login */
+  async report(kind,count){
+    count=count||1;
+    if(!SM.ok){ const p=this._get('pxf_pend',{}); p[kind]=(p[kind]||0)+count; this._set('pxf_pend',p); return; }
+    await API.call('reportViolation',{kind,count});
+  },
+  async flush(){
+    const p=this._get('pxf_pend',{}); const kinds=Object.keys(p);
+    if(!kinds.length||!SM.ok) return;
+    LS.r('pxf_pend');
+    for(const k of kinds){ if(!SM.ok) break; await API.call('reportViolation',{kind:k,count:p[k]}); }
+  }
+};
+
 const DevGuard={
-  _clickTimes:[],
-  getState(){ try{return JSON.parse(LS.g('pxf_devg')||'{}');}catch(_){return {};} },
-  setState(s){ LS.s('pxf_devg',JSON.stringify(s)); },
-  getMonthAttempts(s){
-    const cutoff=Date.now()-30*24*60*60*1000;
-    return (s.attempts||[]).filter(t=>t>cutoff);
-  },
-  getBotEvents(){
-    const cutoff=Date.now()-30*24*60*60*1000;
-    try{return (JSON.parse(LS.g('pxf_bev')||'[]')).filter(t=>t>cutoff);}catch(_){return[];}
-  },
-  recordBotEvent(){
-    const evs=this.getBotEvents();
-    evs.push(Date.now());
-    LS.s('pxf_bev',JSON.stringify(evs));
-    if(evs.length>=3&&SM.ok){
-      this.addServerStrike('bot_detection');
-      LS.s('pxf_bev',JSON.stringify([]));
-    }
-  },
-  trackClick(){
-    const now=Date.now();
-    this._clickTimes.push(now);
-    this._clickTimes=this._clickTimes.filter(t=>now-t<500);
-    if(this._clickTimes.length>=8){ this.recordBotEvent(); this._clickTimes=[]; }
-  },
-  async addServerStrike(reason){
-    try{
-      const r=await API.call('addDevStrike',{reason});
-      if(r&&r.banned){
-        closeModal();
-        modal(`<h3 style="color:var(--danger);margin-bottom:12px">⛔ ${esc(t('devWarn1Title'))}</h3>
-          <p style="font-size:15px;line-height:1.7">${esc(t('devBanned'))}</p>
-          <div class="modal-btns"><button class="btn btn-ghost btn-sm" onclick="closeModal()">${esc(t('close'))}</button></div>`,true);
-        SM.clear(); return;
-      }
-    }catch(_){}
-  },
   handle(){
-    const s=this.getState();
-    const atts=this.getMonthAttempts(s);
-    const warned1=s.warned1||false;
-    atts.push(Date.now());
-    s.attempts=atts;
-    const count=atts.length;
-    if(count===1){
-      if(!warned1){
-        this.setState(s);
-        modal(`<h3 style="margin-bottom:12px">⚠️ ${esc(t('devWarn1Title'))}</h3>
-          <div class="dev-modal-bilingual">
-            <strong>Lietuviškai</strong>
-            Kūrėjų įrankių naudojimas yra draudžiamas ir prieštarauja mūsų politikai.
-            <hr class="dev-modal-sep">
-            <strong>English</strong>
-            Developer tools are not permitted and are against our policy.
-          </div>
-          <div class="modal-btns">
-            <button class="btn btn-primary" onclick="DevGuard.ack1()">Suprantu / I understand</button>
-          </div>`,true);
-      } else {
-        this.setState(s);
-        toast(t('devRepeat'),'error');
-      }
-    } else if(count===2){
-      this.setState(s);
-      modal(`<h3 style="margin-bottom:12px">⚠️ ${esc(t('devWarn2Title'))}</h3>
+    const s=VL._get('pxf_dv',{warned:false,ts:[]});
+    const c=Date.now()-DAY30;
+    s.ts=(s.ts||[]).filter(x=>x>c);
+    if(!s.warned){
+      s.warned=true; VL._set('pxf_dv',s);
+      modal(`<h3 style="margin-bottom:12px">⚠️ ${esc(t('devWarn1Title'))}</h3>
         <div class="dev-modal-bilingual">
           <strong>Lietuviškai</strong>
-          Dar vienas pažeidimas gali lemti veiksmus prieš jūsų paskyrą.
+          Kūrėjų įrankių naudojimas yra draudžiamas ir prieštarauja mūsų politikai. Po šio įspėjimo 5 bandymai lems paskyros užblokavimą.
           <hr class="dev-modal-sep">
           <strong>English</strong>
-          Another offence may result in action against your account.
+          Developer tools are not permitted and are against our policy. After this warning, 5 more attempts will get your account banned.
         </div>
-        <div class="modal-btns"><button class="btn btn-ghost btn-sm" onclick="closeModal()">${esc(t('close'))}</button></div>`);
-    } else {
-      s.attempts=[];
-      this.setState(s);
-      toast(t('devWarn3Notice'),'error');
-      if(SM.ok) this.addServerStrike('devtools');
+        <div class="modal-btns"><button class="btn btn-primary" onclick="closeModal()">Suprantu / I understand</button></div>`,true);
+      return;
     }
-  },
-  ack1(){
-    const s=this.getState();
-    s.warned1=true;
-    this.setState(s);
-    closeModal();
+    s.ts.push(Date.now());
+    const n=s.ts.length;
+    if(n>=5){
+      s.ts=[]; VL._set('pxf_dv',s);
+      toast(t('devWarn3Notice'),'error');
+      VL.report('devtools',5);
+      return;
+    }
+    VL._set('pxf_dv',s);
+    toast(t('devRepeat')+' ('+n+'/5)','error');
   }
 };
 
@@ -848,8 +966,94 @@ function initDevBlock(){
     const blocked=e.key==='F12'||(e.ctrlKey&&e.shiftKey&&['I','J','C','K'].includes(e.key.toUpperCase()))||(e.ctrlKey&&e.key.toLowerCase()==='u');
     if(blocked){e.preventDefault();guard();}
   });
-  document.addEventListener('click',()=>DevGuard.trackClick(),true);
+  let clicks=[];
+  document.addEventListener('click',()=>{
+    const now=Date.now(); clicks.push(now); clicks=clicks.filter(x=>now-x<500);
+    if(clicks.length>=10){ clicks=[]; MG.violate(); }
+  },true);
 }
+
+/* --- automated mouse (perfectly straight, evenly spaced movement) --- */
+const MG={
+  pts:[],lastV:0,
+  init(){
+    document.addEventListener('mousemove',e=>{ if(this.pts.length<400) this.pts.push([e.clientX,e.clientY]); },{passive:true});
+    setInterval(()=>this.tick(),20000);
+  },
+  tick(){
+    const raw=this.pts; this.pts=[];
+    if(document.hidden||raw.length<12) return;
+    const p=[]; raw.forEach(q=>{ const l=p[p.length-1]; if(!l||l[0]!==q[0]||l[1]!==q[1]) p.push(q); });
+    if(p.length<12) return;
+    const a=p[0],b=p[p.length-1],dx=b[0]-a[0],dy=b[1]-a[1],len=Math.hypot(dx,dy);
+    if(len<250) return;
+    let maxDev=0; const steps=[];
+    for(let i=1;i<p.length;i++){
+      const dev=Math.abs(dy*(p[i][0]-a[0])-dx*(p[i][1]-a[1]))/len;
+      if(dev>maxDev) maxDev=dev;
+      steps.push(Math.hypot(p[i][0]-p[i-1][0],p[i][1]-p[i-1][1]));
+    }
+    const mean=steps.reduce((x,y)=>x+y,0)/steps.length; if(!mean) return;
+    const sd=Math.sqrt(steps.reduce((x,y)=>x+(y-mean)*(y-mean),0)/steps.length);
+    if(maxDev<=0.8&&sd/mean<0.2) this.violate();
+  },
+  violate(){
+    const now=Date.now(); if(now-this.lastV<3000) return; this.lastV=now;
+    if(!VL._get('pxf_bmw',false)){
+      VL._set('pxf_bmw',true);
+      modal(`<h3>⚠️ ${esc(t('botWarnTitle'))}</h3><p style="line-height:1.6;color:var(--dim)">${esc(t('botWarnBody'))}</p>
+        <div class="modal-btns"><button class="btn btn-primary btn-sm" onclick="closeModal()">${esc(t('ok'))}</button></div>`);
+      return;
+    }
+    const n=VL.bump('pxf_bmv');
+    if(n>=2){ VL.clear('pxf_bmv'); VL.report('bot_motion',1); }
+    else toast(t('botWarnRepeat'),'error');
+  }
+};
+
+/* --- impossible typing speed --- */
+function showAutoOverlay(){
+  if(document.getElementById('auto-ov')) return;
+  const blockers=Array.from(document.querySelectorAll('header,main,footer,#modal-root,#cookie,#ai-fab'));
+  blockers.forEach(el=>{ el.inert=true; });
+  const d=document.createElement('div'); d.id='auto-ov'; d.className='ov';
+  d.innerHTML='<div class="ov-box"><h3>⚠️ '+esc(t('autoOvTitle'))+'</h3><p>'+esc(t('autoOvBody'))+'</p><button class="btn btn-primary" id="auto-ok">'+esc(t('ok'))+'</button></div>';
+  document.body.appendChild(d);
+  const close=()=>{ blockers.forEach(el=>{ el.inert=false; }); d.remove(); };
+  document.getElementById('auto-ok').onclick=close;
+  d.addEventListener('click',e=>{ if(e.target===d) close(); });
+}
+const TG={
+  run:0,lastT:0,lastEl:null,lastTrig:0,
+  init(){
+    const isField=el=>el&&(el.tagName==='INPUT'||el.tagName==='TEXTAREA');
+    document.addEventListener('keydown',e=>{
+      const el=e.target;
+      if(!isField(el)||e.repeat||e.isComposing||!e.key||e.key.length!==1) return;
+      const now=e.timeStamp;
+      if(this.lastEl===el&&now-this.lastT<6) this.run++; else this.run=1;
+      this.lastEl=el; this.lastT=now;
+      if(this.run>=12) this.trigger(el);
+    },true);
+    document.addEventListener('input',e=>{
+      const el=e.target;
+      if(!isField(el)) return;
+      if(e.inputType==='insertText'&&typeof e.data==='string'&&e.data.length>=20) this.trigger(el);
+    },true);
+  },
+  trigger(el){
+    const now=Date.now();
+    if(document.getElementById('auto-ov')||now-this.lastTrig<2000) return;
+    this.lastTrig=now; this.run=0;
+    try{ el.value=''; }catch(_){}
+    const n=VL.bump('pxf_bt');
+    if(n>=3){
+      VL.clear('pxf_bt');
+      VL.report('bot_typing',1);
+      if(!SM.ok) showAutoOverlay();
+    } else showAutoOverlay();
+  }
+};
 
 async function checkGeoOnly(){
   try{
@@ -917,9 +1121,9 @@ function toggleSmTip(e,id){
   if(!el.classList.contains('hidden')) setTimeout(()=>el.classList.add('hidden'),5000);
 }
 
-const State={view:'landing',_tagResult:null,_tagParams:null,_cachedAt:null,_regMode:'login',_setupParams:null,_resetParams:null,_dash:null,_stock:null,_shown:[],_gal:[],_galX:{}};
+const State={view:'landing',_tagResult:null,_tagParams:null,_cachedAt:null,_regMode:'login',_setupParams:null,_resetParams:null,_dash:null,_stock:null,_shown:[],_gal:[],_galX:{},_flash:null,_delCancel:null};
 
-function navigate(v){ State.view=v; render(); }
+function navigate(v){ if(v!=='login') State._flash=null; State.view=v; render(); }
 
 function render(){
   renderNav();
@@ -956,7 +1160,10 @@ function renderNav(){
   }
 }
 
-async function doLogout(){ await API.call('logout',{}); SM.clear(); navigate('landing'); }
+async function doLogout(){ await API.call('logout',{}); wipeUserData(); navigate('landing'); }
+
+/* after any successful login/registration: send violations that happened while logged out */
+async function afterAuth(){ try{ await VL.flush(); }catch(_){} }
 
 function showHowToGetModal(){
   modal(
@@ -981,31 +1188,73 @@ function vLanding(){
   </div>`;
 }
 
+const NEWPW=['rg-pw','su-pw','rf-pw','cp-new'];
 function pwField(id,labelKey,submitBtnId){
+  const ac=(NEWPW.indexOf(id)>=0||(id==='tl-pw'&&State._regMode==='register'))?'new-password':'current-password';
   return `<label>${t(labelKey)}
     <div class="pw-wrap">
-      <input id="${id}" type="password" autocomplete="${id==='rg-pw'||id==='su-pw'||id==='rf-pw'||id==='tl-pw'&&State._regMode==='register'?'new-password':'current-password'}" onkeydown="hk(event,'${submitBtnId}')">
+      <input id="${id}" type="password" autocomplete="${ac}" onkeydown="hk(event,'${submitBtnId}')">
       <button type="button" class="pw-eye" onclick="togglePwVis('${id}',this)">👁</button>
     </div></label>`;
 }
 
+/* ---------- shared login logic (login page, tag registration, tag activation) ---------- */
+function loginFail(email,r,alertId){
+  if(r.code==='ACCOUNT_LOCKED'&&r.lockUntil){ Guard.setLock(email,r.lockUntil); showHtml(alertId,descHtml({kind:'lock',until:r.lockUntil})); return; }
+  if(r.code==='ACCOUNT_BANNED'){ Guard.setBan(email,r.banReason||''); showHtml(alertId,descHtml({kind:'ban',reason:r.banReason||''})); return; }
+  if(r.code==='DELETION_SCHEDULED'){
+    State._delCancel={email,token:r.cancelToken};
+    const d=r.deletionDate?new Date(r.deletionDate).toLocaleDateString(L==='en'?'en-GB':'lt-LT'):'';
+    showHtml(alertId,esc(t('delSchedLogin'))+(d?' ('+esc(d)+')':'')+'<div style="margin-top:10px"><button type="button" class="btn btn-primary btn-sm" onclick="cancelDeletionFromLogin(this,\''+alertId+'\')">'+esc(t('cancelDeletion'))+'</button></div>','info');
+    return;
+  }
+  showAlert(alertId,em(r));
+}
+async function loginFlow(btn,email,pw,alertId){
+  email=String(email||'').trim();
+  clearAlert(alertId);
+  if(!email||!pw){ showAlert(alertId,t('fillAll')); return null; }
+  if(!isEmail(email)||!strongPw(pw)){ showAlert(alertId,t('somethingWrong')); return null; }
+  const g=Guard.cached(email);
+  if(g){ showHtml(alertId,descHtml(g)); return null; }                 // denied from cache, no server call
+  return withAuthBtn(btn,'loggingIn',async()=>{
+    const r=await API.call('login',{email,password:pw},true);
+    if(r.success){ SM.save(r,email); return r; }
+    loginFail(email,r,alertId);
+    return null;
+  });
+}
+async function cancelDeletionFromLogin(btn,alertId){
+  const d=State._delCancel; if(!d) return;
+  await withAuthBtn(btn,'working',async()=>{
+    const r=await API.call('cancelDeletionLogin',{email:d.email,cancelToken:d.token},true);
+    if(!r.success){ loginFail(d.email,r,alertId); return; }
+    State._delCancel=null;
+    SM.save(r,d.email);
+    toast(t('deletionCancelled'),'ok');
+    await afterAuth();
+    if(SM.ok) navigate('dashboard');
+  });
+}
+
 function vLogin(){
+  const fl=flashHtml();
   return `<div class="card" style="max-width:400px;margin:0 auto">
     <h2 style="margin-bottom:18px">${t('login')}</h2>
-    <div id="login-alert"></div>
+    <div id="login-alert">${fl}</div>
     <label>${t('email')}<input id="li-email" type="email" autocomplete="email" onkeydown="hk(event,'li-submit')"></label>
     ${pwField('li-pw','password','li-submit')}
-    <button id="li-submit" class="btn btn-primary btn-block" onclick="withBtn(this,submitLogin)">${t('signIn')}</button>
+    <button id="li-submit" class="btn btn-primary btn-block" onclick="submitLogin(this)">${t('signIn')}</button>
     <p style="margin-top:12px;font-size:14px;color:var(--dim)">${t('noAccount')}<a href="#" onclick="navigate('register');return false">${t('registerHere')}</a></p>
     <p style="margin-top:6px"><a href="#" onclick="navigate('resetReq');return false" style="font-size:13px;color:var(--dim)">${t('forgotPw')}</a></p>
   </div>`;
 }
-async function submitLogin(){
-  const email=document.getElementById('li-email').value.trim();
-  const pw=document.getElementById('li-pw').value;
-  const r=await API.call('login',{email,password:pw},true);
-  if(!r.success){showAlert('login-alert',em(r));return;}
-  SM.save(r,email); navigate('dashboard');
+async function submitLogin(btn){
+  State._flash=null;
+  const r=await loginFlow(btn,document.getElementById('li-email').value,document.getElementById('li-pw').value,'login-alert');
+  if(!r) return;
+  await afterAuth();
+  if(SM.ok) navigate('dashboard');
 }
 
 function vReg(){
@@ -1022,21 +1271,26 @@ function vReg(){
       </div></label>
     <p class="muted" style="margin-top:6px">${t('pwHint')}</p>
     <label class="inline"><input type="checkbox" id="rg-policy"> ${t('policyCheck')}<a href="${POLICY_URL}" target="_blank">${t('policyLink')}</a></label>
-    <button id="rg-submit" class="btn btn-primary btn-block" onclick="withBtn(this,submitReg)">${t('createAccount')}</button>
+    <button id="rg-submit" class="btn btn-primary btn-block" onclick="submitReg(this)">${t('createAccount')}</button>
     <p style="margin-top:12px;font-size:14px;color:var(--dim)">${t('haveAccount')}<a href="#" onclick="navigate('login');return false">${t('loginHere')}</a></p>
   </div>`;
 }
-async function submitReg(){
+async function submitReg(btn){
+  clearAlert('reg-alert');
   const name=document.getElementById('rg-name').value.trim();
   const email=document.getElementById('rg-email').value.trim();
   const pw=document.getElementById('rg-pw').value;
   const pw2=document.getElementById('rg-pw2').value;
   const pol=document.getElementById('rg-policy').checked;
+  if(!name||!email||!pw||!pw2){showAlert('reg-alert',t('fillAll'));return;}
+  if(!isEmail(email)||!strongPw(pw)){showAlert('reg-alert',t('somethingWrong'));return;}
   if(pw!==pw2){showAlert('reg-alert',t('pwMismatch'));return;}
   if(!pol){showAlert('reg-alert',em({code:'POLICY'}));return;}
-  const r=await API.call('register',{fullName:name,email,password:pw,policyAccepted:true},true);
+  const r=await withAuthBtn(btn,'registering',()=>API.call('register',{fullName:name,email,password:pw,policyAccepted:true},true));
   if(!r.success){showAlert('reg-alert',em(r));return;}
-  SM.save(r,email); navigate('dashboard');
+  SM.save(r,email);
+  await afterAuth();
+  if(SM.ok) navigate('dashboard');
 }
 
 function vResetReq(){
@@ -1050,9 +1304,11 @@ function vResetReq(){
   </div>`;
 }
 async function submitResetReq(btn){
+  clearAlert('reset-alert');
   const inp=document.getElementById('rq-email');
   const email=inp.value.trim();
-  if(!email.includes('@')){showAlert('reset-alert',t('badEmailFmt'));return;}
+  if(!email){showAlert('reset-alert',t('fillAll'));return;}
+  if(!isEmail(email)){showAlert('reset-alert',t('somethingWrong'));return;}
   const orig=btn.innerHTML;
   btn.disabled=true; inp.disabled=true;
   btn.innerHTML='<span class="mini-spin"></span>'+esc(t('loading'));
@@ -1071,15 +1327,23 @@ function vResetForm(){
     <div id="rf-alert"></div>
     ${pwField('rf-pw','newPw','rf-submit')}
     <p class="muted" style="margin-top:6px">${t('pwHint')}</p>
-    <button id="rf-submit" class="btn btn-primary btn-block" onclick="withBtn(this,submitResetForm)">${t('resetBtn')}</button>
+    <button id="rf-submit" class="btn btn-primary btn-block" onclick="submitResetForm(this)">${t('resetBtn')}</button>
   </div>`;
 }
-async function submitResetForm(){
+async function submitResetForm(btn){
+  clearAlert('rf-alert');
   const p=State._resetParams||{};
   const pw=document.getElementById('rf-pw').value;
-  const r=await API.call('completePasswordReset',{userId:p.uid,token:p.token,password:pw},true);
-  if(!r.success){showAlert('rf-alert',em(r));return;}
-  SM.save(r,r.email); navigate('dashboard');
+  if(!pw){showAlert('rf-alert',t('fillAll'));return;}
+  if(!strongPw(pw)){showAlert('rf-alert',t('somethingWrong'));return;}
+  const r=await withAuthBtn(btn,'working',()=>API.call('completePasswordReset',{userId:p.uid,token:p.token,password:pw},true));
+  if(!r.success){
+    if(r.code==='ACCOUNT_LOCKED'||r.code==='ACCOUNT_BANNED'){ loginFail('',r,'rf-alert'); return; }
+    showAlert('rf-alert',em(r));return;
+  }
+  SM.save(r,r.email);
+  await afterAuth();
+  if(SM.ok) navigate('dashboard');
 }
 
 function vSetup(){
@@ -1090,24 +1354,33 @@ function vSetup(){
     <label>${t('fullName')}<input id="su-name" autocomplete="name" onkeydown="hk(event,'su-submit')"></label>
     ${pwField('su-pw','password','su-submit')}
     <p class="muted" style="margin-top:6px">${t('pwHint')}</p>
-    <button id="su-submit" class="btn btn-primary btn-block" onclick="withBtn(this,submitSetup)">${t('finishSetup')}</button>
+    <button id="su-submit" class="btn btn-primary btn-block" onclick="submitSetup(this)">${t('finishSetup')}</button>
   </div>`;
 }
-async function submitSetup(){
+async function submitSetup(btn){
+  clearAlert('su-alert');
   const p=State._setupParams||{};
   const name=document.getElementById('su-name').value.trim();
   const pw=document.getElementById('su-pw').value;
-  const r=await API.call('completeAccountSetup',{userId:p.uid,setupToken:p.token,fullName:name,password:pw},true);
+  if(!name||!pw){showAlert('su-alert',t('fillAll'));return;}
+  if(!strongPw(pw)){showAlert('su-alert',t('somethingWrong'));return;}
+  const r=await withAuthBtn(btn,'working',()=>API.call('completeAccountSetup',{userId:p.uid,setupToken:p.token,fullName:name,password:pw},true));
   if(!r.success){showAlert('su-alert',em(r));return;}
-  SM.save(r,r.email); navigate('dashboard');
+  SM.save(r,r.email);
+  await afterAuth();
+  if(SM.ok) navigate('dashboard');
 }
 
 /* ================= SHOP ================= */
+function getStockCache(){
+  try{ const c=JSON.parse(LS.g('pxf_stock')||'null'); if(c&&Date.now()-c.t<STOCK_TTL&&Array.isArray(c.items)) return c.items; }catch(_){}
+  return null;
+}
 async function renderCatalog(){
   const app=document.getElementById('app');
   app.innerHTML=`<h2 style="margin-bottom:16px">${t('catalog')}</h2>
     <div class="cat-ctrls">
-      <input id="cs" placeholder="${t('search')}" oninput="filterCatalog()">
+      <input id="cs" placeholder="${t('search')}" oninput="filterCatalog()" onkeyup="filterCatalog()">
       <select id="cf" onchange="filterCatalog()">
         <option value="">${t('allTypes')}</option>
         <option value="Pet">${t('petType')}</option>
@@ -1115,19 +1388,22 @@ async function renderCatalog(){
       </select>
     </div>
     <div id="cg" class="catalog-grid"><p class="muted">${t('loading')}</p></div>`;
+  if(!State._stock) State._stock=getStockCache();
   if(!State._stock){
     const r=await API.pub({action:'stock'});
-    if(r&&r.success) State._stock=r.items||[]; else { document.getElementById('cg').innerHTML=`<p class="muted">${esc(em(r))}</p>`; return; }
+    if(r&&r.success){ State._stock=r.items||[]; LS.s('pxf_stock',JSON.stringify({t:Date.now(),items:State._stock})); }
+    else { const g=document.getElementById('cg'); if(g) g.innerHTML=`<p class="muted">${esc(em(r))}</p>`; return; }
   }
   filterCatalog();
 }
 function filterCatalog(){
-  const s=(document.getElementById('cs')?.value||'').trim().toLowerCase(),f=document.getElementById('cf')?.value||'';
+  const s=norm(document.getElementById('cs')?.value||''), f=document.getElementById('cf')?.value||'';
+  const tokens=s.split(/\s+/).filter(Boolean);
   const items=(State._stock||[]).filter(i=>{
-    if(f&&nType(i['Type'])!==f) return false;
-    if(!s) return true;
-    const hay=[i['Name'],i['Material'],i['Color'],i['Model'],i['Technologies'],i['Description'],i['Product ID'],typeLbl(i['Type'])].map(v=>String(v===undefined||v===null?'':v).toLowerCase()).join(' ');
-    return hay.includes(s);
+    if(f&&itemType(i)!==f) return false;
+    if(!tokens.length) return true;
+    const hay=norm([i['Name'],i['Material'],i['Color'],i['Model'],i['Technologies'],i['Description'],i['Product ID'],typeLbl(itemType(i)),itemType(i)].map(v=>v===undefined||v===null?'':v).join(' '));
+    return tokens.every(tk=>hay.indexOf(tk)>=0);
   });
   State._shown=items;
   const g=document.getElementById('cg'); if(!g) return;
@@ -1138,7 +1414,7 @@ function filterCatalog(){
       <h4>${esc(i['Name'])}</h4>
       <div class="muted">${esc(i['Material']||'')}${i['Color']?' · '+esc(i['Color']):''}</div>
       <div class="pprice">€${esc(i['Price'])}</div>
-      <div class="muted" style="font-size:12px">${esc(i['Technologies']||'')} · ${esc(i['Model']||'')} · ${esc(typeLbl(i['Type']))}</div>
+      <div class="muted" style="font-size:12px">${esc(i['Technologies']||'')} · ${esc(i['Model']||'')} · ${esc(typeLbl(itemType(i)))}</div>
     </div>
   </div>`).join('');
 }
@@ -1153,10 +1429,10 @@ function openProduct(idx){
   const p=State._shown[idx]; if(!p) return;
   const id=String(p['Product ID']||'');
   State._gal=[id+'.png']; State._galX={};
-  const ty=nType(p['Type']);
+  const ty=itemType(p);
   const hasStock=p['Stock Quantity']!==undefined&&p['Stock Quantity']!==null&&String(p['Stock Quantity'])!=='';
   const rows=[
-    [t('type'),typeLbl(p['Type']),ty==='Key'?t('typeKeyHint'):t('typePetHint')],
+    [t('type'),typeLbl(ty),ty==='Key'?t('typeKeyHint'):t('typePetHint')],
     [t('material'),p['Material'],''],
     [t('color'),p['Color'],''],
     [t('price'),p['Price']!==undefined&&p['Price']!==''?'€'+p['Price']:'',''],
@@ -1192,7 +1468,8 @@ async function renderDash(){
   const app=document.getElementById('app');
   app.innerHTML=`<div class="dec-load">${esc(t('decrypting'))}</div>`;
   const r=await API.call('getUserData',{});
-  if(!r.success){if(r.code==='SESSION_EXPIRED'){SM.clear();navigate('login');return;} app.innerHTML=`<div class="alert alert-error">${esc(em(r))}</div>`;return;}
+  if(r.handled) return;
+  if(!r.success){ app.innerHTML=`<div class="alert alert-error">${esc(em(r))}</div>`;return; }
   SM.save({fullName:r.fullName,role:r.role,userId:r.userId});
   State._dash=r;
   const tags=r.tags||[];
@@ -1214,6 +1491,7 @@ async function renderDash(){
 function switchTab(tab){
   document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));
   const el=document.getElementById('tc');
+  if(!el) return;
   if(tab==='tags')     el.innerHTML=renderTagsTab();
   if(tab==='admin')    el.innerHTML=renderAdminTab();
   if(tab==='dev')      renderDevTab(el);
@@ -1232,12 +1510,13 @@ async function toggleSafeModeUI(e,tagId){
   if(getSmCooldown(tagId)){cb.checked=!cb.checked;toast(t('smCooldown'),'info');return;}
   cb.disabled=true;
   const r=await API.call('toggleSafeMode',{tagId,safeMode:cb.checked});
+  if(r.handled) return;
   cb.disabled=false;
   if(!r.success){cb.checked=!cb.checked;toast(em(r),'error');}
   else setSmCooldown(tagId);
 }
 
-function cancelTagEdit(){ document.getElementById('tc').innerHTML=renderTagsTab(); }
+function cancelTagEdit(){ const el=document.getElementById('tc'); if(el) el.innerHTML=renderTagsTab(); }
 
 function renderTagsTab(){
   const tags=(State._dash&&State._dash.tags)||[];
@@ -1270,14 +1549,14 @@ function renderTagsTab(){
       </div>
       <form onsubmit="return false" style="margin-top:14px">
         ${coolNote}
-        <div class="sec-lbl">${t('baseFields')}</div>
+        <div class="sec-lbl">${t('baseFields')} <span style="text-transform:none;letter-spacing:0;font-weight:400">· ${t('reqHint')}</span></div>
         <div class="grid2">
-          <div class="field"><label>${t('displayName')}<input name="Display Name" value="${esc(tag['Display Name']||'')}"></label></div>
-          <div class="field"><label>${t('ownerFirstName')}<input name="Owner First Name" value="${esc(tag['Owner First Name']||'')}"></label></div>
+          <div class="field"><label>${t('displayName')}<span class="req">*</span><input name="Display Name" value="${esc(tag['Display Name']||'')}"></label></div>
+          <div class="field"><label>${t('ownerFirstName')}<span class="req">*</span><input name="Owner First Name" value="${esc(tag['Owner First Name']||'')}"></label></div>
           <div class="field"><label>${t('contactPhone')} <span class="opt-hint">${t('opt')}</span><input name="Contact Phone" value="${esc(tag['Contact Phone']||'')}"></label></div>
-          <div class="field"><label>${t('alertEmail')}<input name="Alert Email" type="email" value="${esc(tag['Alert Email']||'')}"></label></div>
+          <div class="field"><label>${t('alertEmail')}<span class="req">*</span><input name="Alert Email" type="email" value="${esc(tag['Alert Email']||'')}"></label></div>
         </div>
-        ${emergEnabled?`<div class="field" style="margin-top:10px"><label style="color:#fca5a5">${t('emergencyNotes')} <span class="opt-hint" style="color:#fca5a5;font-style:normal">${maxTxt(emax)}</span><input name="Emergency Notes" maxlength="${emax}" value="${esc(tag['Emergency Notes']||'')}"></label></div>`:''}
+        ${emergEnabled?`<div class="field" style="margin-top:10px"><label style="color:#fca5a5">${t('emergencyNotes')} <span class="opt-hint" style="color:#fca5a5;font-style:normal">${t('opt')} · ${maxTxt(emax)}</span><input name="Emergency Notes" maxlength="${emax}" value="${esc(tag['Emergency Notes']||'')}"></label></div>`:''}
         ${isPro?`<div class="sec-lbl">${t('proFields')}</div>
         <div class="grid2">
           <div class="field"><label>${t('streetAddress')} <span class="opt-hint">${t('opt')}</span><input name="Street Address" value="${esc(tag['Street Address']||'')}"></label></div>
@@ -1304,18 +1583,26 @@ function renderTagsTab(){
 }
 async function submitEditTag(tagId,form){
   const isPro=(State._dash&&State._dash.tags||[]).find(x=>x['Tag ID']===tagId)?.['Model']==='Pro';
+  const alertId='tag-alert-'+tagId;
+  clearAlert(alertId);
   if(isPro){
     const coolExp=getEditCooldown(tagId);
-    if(coolExp){const mins=Math.ceil((coolExp-Date.now())/60000);showAlert('tag-alert-'+tagId,t('editCooldownLocal').replace('%m',mins));return;}
+    if(coolExp){const mins=Math.ceil((coolExp-Date.now())/60000);showAlert(alertId,t('editCooldownLocal').replace('%m',mins));return;}
   }
   const fields={};
-  form.querySelectorAll('input[name],textarea[name]').forEach(el=>{ fields[el.name]=el.value; });
+  form.querySelectorAll('input[name],textarea[name]').forEach(el=>{ fields[el.name]=el.value.trim(); });
+  /* mandatory fields must never be empty -> no server call */
+  if(!fields['Display Name']||!fields['Owner First Name']||!fields['Alert Email']){ showAlert(alertId,t('fillReq')); return; }
+  if(!isEmail(fields['Alert Email'])||(fields['Additional Email']&&!isEmail(fields['Additional Email']))){ showAlert(alertId,t('somethingWrong')); return; }
   const r=await API.call('editTag',{tagId,fields});
+  if(r.handled) return;
   if(r.success){
-    showAlert('tag-alert-'+tagId,t('saved'),'ok');
+    showAlert(alertId,t('saved'),'ok');
+    const tg=((State._dash&&State._dash.tags)||[]).find(x=>x['Tag ID']===tagId);
+    if(tg) Object.keys(fields).forEach(k=>{ tg[k]=fields[k]; });
     if(isPro) setEditCooldown(tagId);
   } else {
-    showAlert('tag-alert-'+tagId,em(r));
+    showAlert(alertId,em(r));
     if(r.code==='COOLDOWN'&&isPro) setEditCooldown(tagId);
   }
 }
@@ -1404,7 +1691,8 @@ async function submitGenTag(){
     warranty:document.getElementById('gen-warranty').value,
     assignedToEmail:(document.getElementById('gen-assigned').value||'').trim(),
   });
-  const el=document.getElementById('gen-result');
+  if(r.handled) return;
+  const el=document.getElementById('gen-result'); if(!el) return;
   if(!r.success){el.innerHTML=`<div class="alert alert-error">${esc(em(r))}</div>`;return;}
   el.innerHTML=`<div class="alert alert-ok">${esc(r.tagId)} — ${esc(r.model)} — ${esc(r.type)} — ${esc(r.technologies)} — ${t('warranty')}: ${esc(r.warranty)}</div>
     <label>${t('tagUrl')}<div class="copy-row"><input id="gen-url" readonly value="${esc(r.url)}"><button class="btn btn-ghost btn-sm" onclick="copyUrl('gen-url')">${t('copy')}</button></div></label>
@@ -1418,6 +1706,7 @@ async function loadAdminTagById(){
   if(!tagId){wrap.innerHTML=`<div class="alert alert-error">${t('tagId')}?</div>`;return;}
   wrap.innerHTML=`<p class="muted">${t('loading')}</p>`;
   const r=await API.call('adminGetTagById',{tagId});
+  if(r.handled) return;
   if(!r.success){wrap.innerHTML=`<div class="alert alert-error">${esc(em(r))}</div>`;return;}
   const rec=r.row;
   const cols=r.columns.filter(c=>c!=='Cryptographic Key');
@@ -1443,10 +1732,12 @@ async function saveAdminTag(row,cols){
   const fields={};
   cols.forEach(c=>{const el=document.getElementById('atf_'+toId(c));if(el)fields[c]=el.value;});
   const r=await API.call('adminUpdateRecord',{sheetName:'tags',row,fields});
+  if(r.handled) return;
   if(r.success)showAlert('adm-tag-alert',t('saved'),'ok');else showAlert('adm-tag-alert',em(r));
 }
 async function markTagLost(tagId,lost){
   const r=await API.call('adminMarkLost',{tagId,lost});
+  if(r.handled) return;
   if(!r.success){showAlert('adm-tag-alert',em(r));return;}
   document.getElementById('adm-tag-id').value=tagId;
   await loadAdminTagById();
@@ -1455,16 +1746,17 @@ async function markTagLost(tagId,lost){
 async function deleteTagRow(tagId){
   if(!window.confirm(t('deleteTagConfirm'))) return;
   const r=await API.call('adminDeleteTag',{tagId});
+  if(r.handled) return;
   if(!r.success){showAlert('adm-tag-alert',em(r));return;}
   document.getElementById('adm-tag-result').innerHTML=`<div class="alert alert-ok">${esc(t('deleted'))}</div>`;
 }
 
-async function submitWarranty(){ const r=await API.call('openWarrantyClaim',{userId:document.getElementById('wa-uid').value.trim(),tagId:document.getElementById('wa-tag').value.trim()}); if(r.success)showAlert('wa-alert',t('saved'),'ok');else showAlert('wa-alert',em(r)); }
-async function submitTransfer(){ const r=await API.call('transferTagData',{oldTagId:document.getElementById('tr-old').value.trim(),newTagId:document.getElementById('tr-new').value.trim(),markLost:document.getElementById('tr-lost').checked}); if(r.success){showAlert('tr-alert',t('saved'),'ok');}else showAlert('tr-alert',em(r)); }
-async function submitInvite(){ const r=await API.call('adminInviteCustomer',{email:document.getElementById('inv-email').value.trim()}); if(r.success){showAlert('inv-alert','ID: '+r.userId,'ok');document.getElementById('inv-email').value='';}else showAlert('inv-alert',em(r)); }
-async function submitManualCustomer(){ const r=await API.call('adminManualCreateCustomer',{email:document.getElementById('mc-email').value.trim(),password:document.getElementById('mc-pw').value}); if(r.success)showAlert('mc-alert','ID: '+r.userId,'ok');else showAlert('mc-alert',em(r)); }
-async function submitReqDelCustomer(){ const r=await API.call('adminRequestDeleteCustomer',{targetUserId:document.getElementById('dc-uid').value.trim(),targetEmail:document.getElementById('dc-email').value.trim(),adminPassword:document.getElementById('dc-apw').value}); if(r.success){showAlert('dc-alert',t('loading'),'info');document.getElementById('dc-step2').classList.remove('hidden');}else showAlert('dc-alert',em(r)); }
-async function submitConfirmDelCustomer(){ const r=await API.call('adminConfirmDeleteCustomer',{targetUserId:document.getElementById('dc-uid').value.trim(),code:document.getElementById('dc-code').value.trim()}); if(r.success){showAlert('dc-alert',t('saved'),'ok');document.getElementById('dc-step2').classList.add('hidden');}else showAlert('dc-alert',em(r)); }
+async function submitWarranty(){ const r=await API.call('openWarrantyClaim',{userId:document.getElementById('wa-uid').value.trim(),tagId:document.getElementById('wa-tag').value.trim()}); if(r.handled)return; if(r.success)showAlert('wa-alert',t('saved'),'ok');else showAlert('wa-alert',em(r)); }
+async function submitTransfer(){ const r=await API.call('transferTagData',{oldTagId:document.getElementById('tr-old').value.trim(),newTagId:document.getElementById('tr-new').value.trim(),markLost:document.getElementById('tr-lost').checked}); if(r.handled)return; if(r.success){showAlert('tr-alert',t('saved'),'ok');}else showAlert('tr-alert',em(r)); }
+async function submitInvite(){ const r=await API.call('adminInviteCustomer',{email:document.getElementById('inv-email').value.trim()}); if(r.handled)return; if(r.success){showAlert('inv-alert','ID: '+r.userId,'ok');document.getElementById('inv-email').value='';}else showAlert('inv-alert',em(r)); }
+async function submitManualCustomer(){ const r=await API.call('adminManualCreateCustomer',{email:document.getElementById('mc-email').value.trim(),password:document.getElementById('mc-pw').value}); if(r.handled)return; if(r.success)showAlert('mc-alert','ID: '+r.userId,'ok');else showAlert('mc-alert',em(r)); }
+async function submitReqDelCustomer(){ const r=await API.call('adminRequestDeleteCustomer',{targetUserId:document.getElementById('dc-uid').value.trim(),targetEmail:document.getElementById('dc-email').value.trim(),adminPassword:document.getElementById('dc-apw').value}); if(r.handled)return; if(r.success){showAlert('dc-alert',t('loading'),'info');document.getElementById('dc-step2').classList.remove('hidden');}else showAlert('dc-alert',em(r)); }
+async function submitConfirmDelCustomer(){ const r=await API.call('adminConfirmDeleteCustomer',{targetUserId:document.getElementById('dc-uid').value.trim(),code:document.getElementById('dc-code').value.trim()}); if(r.handled)return; if(r.success){showAlert('dc-alert',t('saved'),'ok');document.getElementById('dc-step2').classList.add('hidden');}else showAlert('dc-alert',em(r)); }
 
 async function renderDevTab(el){
   el.innerHTML=`<div class="card">
@@ -1500,6 +1792,7 @@ async function loadUserByEmail(){
   if(!email){wrap.innerHTML=`<div class="alert alert-error">${t('email')}?</div>`;return;}
   wrap.innerHTML=`<p class="muted">${t('loading')}</p>`;
   const r=await API.call('adminGetUserByEmail',{email});
+  if(r.handled) return;
   if(!r.success){wrap.innerHTML=`<div class="alert alert-error">${esc(em(r))}</div>`;return;}
   const rec=r.row, cols=r.columns;
   const toId=c=>c.replace(/[^a-z0-9]/gi,'_');
@@ -1519,24 +1812,15 @@ async function saveDevUser(row,cols){
   const fields={};
   cols.forEach(c=>{const el=document.getElementById('duf_'+toId(c));if(el)fields[c]=el.value;});
   const r=await API.call('adminUpdateRecord',{sheetName:'users',row,fields});
+  if(r.handled) return;
   if(r.success)showAlert('dev-user-alert',t('saved'),'ok');else showAlert('dev-user-alert',em(r));
 }
 
-async function submitDevCreateUser(){ const r=await API.call('devCreateUser',{fullName:document.getElementById('du-name').value.trim(),email:document.getElementById('du-email').value.trim(),password:document.getElementById('du-pw').value,role:document.getElementById('du-role').value}); if(r.success)showAlert('du-alert','ID: '+r.userId,'ok');else showAlert('du-alert',em(r)); }
-async function submitPurge(){ const r=await API.call('purgeScheduledDeletions',{}); if(r.success)showAlert('purge-alert',t('purged')+' '+r.count,'ok');else showAlert('purge-alert',em(r)); }
+async function submitDevCreateUser(){ const r=await API.call('devCreateUser',{fullName:document.getElementById('du-name').value.trim(),email:document.getElementById('du-email').value.trim(),password:document.getElementById('du-pw').value,role:document.getElementById('du-role').value}); if(r.handled)return; if(r.success)showAlert('du-alert','ID: '+r.userId,'ok');else showAlert('du-alert',em(r)); }
+async function submitPurge(){ const r=await API.call('purgeScheduledDeletions',{}); if(r.handled)return; if(r.success)showAlert('purge-alert',t('purged')+' '+r.count,'ok');else showAlert('purge-alert',em(r)); }
 
 function renderSettingsTab(){
-  const d=State._dash||{},del=d.deletionScheduled;
-  const delSection=del
-    ?`<div class="alert alert-info" style="margin-bottom:12px">${t('deletionScheduled')} ${d.deletionDate?new Date(d.deletionDate).toLocaleDateString(L==='en'?'en-GB':'lt-LT'):''}</div>
-       <button class="btn btn-ghost" onclick="withBtn(this,submitCancelDeletion)">${t('cancelDeletion')}</button>`
-    :`<p class="muted" style="margin-bottom:12px">${t('deleteAccountHint')}</p>
-       <label>${t('password')}<input id="da-pw" type="password"></label>
-       <div id="da-alert"></div>
-       <div class="btn-row" style="margin-top:10px">
-         <button class="btn btn-danger" onclick="withBtn(this,submitDeleteAccount)">${t('confirmDelete')}</button>
-         <button class="btn btn-ghost" onclick="document.getElementById('da-pw').value='';clearAlert('da-alert')">${t('cancelChanges')}</button>
-       </div>`;
+  const d=State._dash||{};
   return `<div class="card">
     <h3 style="margin-bottom:14px">${t('accountInfo')}</h3>
     <div class="info-row"><span class="lbl">${t('userId')}</span><span class="val"><code>${esc(d.userId||'')}</code></span></div>
@@ -1551,24 +1835,42 @@ function renderSettingsTab(){
     <p class="muted" style="margin-top:6px">${t('pwHint')}</p>
     <div id="cp-alert"></div>
     <div class="btn-row">
-      <button id="cp-submit" class="btn btn-primary" onclick="withBtn(this,submitChangePw)">${t('updatePw')}</button>
+      <button id="cp-submit" class="btn btn-primary" onclick="submitChangePw(this)">${t('updatePw')}</button>
       <button class="btn btn-ghost" onclick="document.getElementById('cp-old').value='';document.getElementById('cp-new').value='';clearAlert('cp-alert')">${t('cancelChanges')}</button>
     </div>
   </div>
   <div class="card">
     <h3 style="margin-bottom:14px;color:var(--danger)">${t('dangerZone')}</h3>
-    ${delSection}
+    <p class="muted" style="margin-bottom:12px">${t('deleteAccountHint')}</p>
+    <label>${t('password')}<input id="da-pw" type="password" autocomplete="current-password"></label>
+    <div id="da-alert"></div>
+    <div class="btn-row" style="margin-top:10px">
+      <button class="btn btn-danger" onclick="submitDeleteAccount(this)">${t('confirmDelete')}</button>
+      <button class="btn btn-ghost" onclick="document.getElementById('da-pw').value='';clearAlert('da-alert')">${t('cancelChanges')}</button>
+    </div>
   </div>`;
 }
-async function submitChangePw(){
-  const r=await API.call('changePassword',{oldPassword:document.getElementById('cp-old').value,newPassword:document.getElementById('cp-new').value});
+async function submitChangePw(btn){
+  clearAlert('cp-alert');
+  const o=document.getElementById('cp-old').value, n=document.getElementById('cp-new').value;
+  if(!o||!n){showAlert('cp-alert',t('fillAll'));return;}
+  if(!strongPw(n)){showAlert('cp-alert',t('somethingWrong'));return;}
+  const r=await withAuthBtn(btn,'working',()=>API.call('changePassword',{oldPassword:o,newPassword:n}));
+  if(r.handled) return;
   if(r.success){SM.save(r);showAlert('cp-alert',t('saved'),'ok');}else showAlert('cp-alert',em(r));
 }
-async function submitDeleteAccount(){
-  const r=await API.call('deleteAccountRequest',{password:document.getElementById('da-pw').value});
-  if(r.success){showAlert('da-alert',t('deletionScheduled')+' '+new Date(r.scheduledDate).toLocaleDateString(L==='en'?'en-GB':'lt-LT'),'ok');renderDash();}else showAlert('da-alert',em(r));
+async function submitDeleteAccount(btn){
+  clearAlert('da-alert');
+  const pw=document.getElementById('da-pw').value;
+  if(!pw){showAlert('da-alert',t('fillAll'));return;}
+  const r=await withAuthBtn(btn,'working',()=>API.call('deleteAccountRequest',{password:pw}));
+  if(r.handled) return;
+  if(r.success){
+    wipeUserData();                       // deletion requested -> logged out immediately
+    State._flash={kind:'info',key:'deletionDone'};
+    navigate('login');
+  } else showAlert('da-alert',em(r));
 }
-async function submitCancelDeletion(){ const r=await API.call('cancelAccountDeletion',{}); if(r.success)renderDash();else toast(em(r),'error'); }
 
 /* ================= TAG SCAN PAGE (+24h cache) ================= */
 function cacheTag(tagId,key,res){
@@ -1661,13 +1963,14 @@ function vTagReg(){
       <label>${t('email')}<input id="tl-email" type="email" autocomplete="email" onkeydown="hk(event,'tl-submit')"></label>
       ${pwField('tl-pw','password','tl-submit')}
       ${reg?`<label class="inline"><input type="checkbox" id="tl-policy"> ${t('policyCheck')}<a href="${POLICY_URL}" target="_blank">${t('policyLink')}</a></label>`:''}
-      <button id="tl-submit" class="btn btn-primary btn-block" onclick="withBtn(this,submitTagAuth)">${reg?t('createAccount'):t('signIn')}</button>
+      <button id="tl-submit" class="btn btn-primary btn-block" onclick="submitTagAuth(this)">${reg?t('createAccount'):t('signIn')}</button>
       <p style="margin-top:12px;font-size:14px;color:var(--dim)">${reg?t('haveAccount')+`<a href="#" onclick="setRegMode('login');return false">${t('loginHere')}</a>`:t('noAccount')+`<a href="#" onclick="setRegMode('register');return false">${t('registerHere')}</a>`}</p>
     </div>`;
   }
   const isPro=tag.model==='Pro', emerg=isPro||tag.emergencyNotesEnabled, emax=emgMax(tag.model);
-  const f=(name,label,opt,type,extra)=>`<div class="field"><label>${t(label)}${opt?` <span class="opt-hint">${t('opt')}</span>`:''}<input name="${name}" type="${type||'text'}" ${extra||''}></label></div>`;
+  const f=(name,label,opt,type,extra)=>`<div class="field"><label>${t(label)}${opt?` <span class="opt-hint">${t('opt')}</span>`:'<span class="req">*</span>'}<input name="${name}" type="${type||'text'}" ${extra||''}></label></div>`;
   return `<div class="card scan-card" style="max-width:560px">${head}
+    <p class="muted" style="font-size:12px;margin-bottom:6px">${t('reqHint')}</p>
     <form id="treg-form" onsubmit="return false">
       <div class="grid2">
         ${f('displayName','displayName')}
@@ -1675,7 +1978,7 @@ function vTagReg(){
         ${f('contactPhone','contactPhone',true)}
         ${f('alertEmail','alertEmail',false,'email','value="'+esc(SM.email||'')+'"')}
       </div>
-      ${emerg?`<div class="field" style="margin-top:10px"><label style="color:#fca5a5">${t('emergencyNotes')} <span class="opt-hint" style="color:#fca5a5;font-style:normal">${maxTxt(emax)}</span><input name="emergencyNotes" maxlength="${emax}"></label></div>`:''}
+      ${emerg?`<div class="field" style="margin-top:10px"><label style="color:#fca5a5">${t('emergencyNotes')} <span class="opt-hint" style="color:#fca5a5;font-style:normal">${t('opt')} · ${maxTxt(emax)}</span><input name="emergencyNotes" maxlength="${emax}"></label></div>`:''}
       ${isPro?`<div class="sec-lbl">${t('proFields')}</div><div class="grid2">
         ${f('streetAddress','streetAddress',true)}${f('additionalEmail','secondaryEmail',true,'email')}
         ${f('meetingSpot','meetingSpot',true)}${f('vetInfo','vetInfo',true)}
@@ -1689,24 +1992,34 @@ function vTagReg(){
     </form>
   </div>`;
 }
-async function submitTagAuth(){
+async function submitTagAuth(btn){
+  clearAlert('tl-alert');
   const email=document.getElementById('tl-email').value.trim(), pw=document.getElementById('tl-pw').value;
-  let r;
   if(State._regMode==='register'){
     const name=(document.getElementById('tl-name').value||'').trim();
+    if(!name||!email||!pw){showAlert('tl-alert',t('fillAll'));return;}
+    if(!isEmail(email)||!strongPw(pw)){showAlert('tl-alert',t('somethingWrong'));return;}
     if(!document.getElementById('tl-policy').checked){showAlert('tl-alert',em({code:'POLICY'}));return;}
-    r=await API.call('register',{fullName:name,email,password:pw,policyAccepted:true},true);
+    const r=await withAuthBtn(btn,'registering',()=>API.call('register',{fullName:name,email,password:pw,policyAccepted:true},true));
+    if(!r.success){showAlert('tl-alert',em(r));return;}
+    SM.save(r,email);
   } else {
-    r=await API.call('login',{email,password:pw},true);
+    const r=await loginFlow(btn,email,pw,'tl-alert');
+    if(!r) return;
   }
-  if(!r.success){showAlert('tl-alert',em(r));return;}
-  SM.save(r,email); render();
+  await afterAuth();
+  if(SM.ok) render();
 }
 async function submitTagReg(){
   const p=State._tagParams, f=document.getElementById('treg-form');
+  clearAlert('treg-alert');
   const payload={tagId:p.tagId,key:p.key};
-  f.querySelectorAll('input[name]').forEach(el=>{ payload[el.name]=el.type==='checkbox'?el.checked:el.value; });
+  f.querySelectorAll('input[name]').forEach(el=>{ payload[el.name]=el.type==='checkbox'?el.checked:el.value.trim(); });
+  /* mandatory fields -> no server call when empty */
+  if(!payload.displayName||!payload.ownerFirstName||!payload.alertEmail){showAlert('treg-alert',t('fillReq'));return;}
+  if(!isEmail(payload.alertEmail)||(payload.additionalEmail&&!isEmail(payload.additionalEmail))){showAlert('treg-alert',t('somethingWrong'));return;}
   const r=await API.call('registerTag',payload);
+  if(r.handled) return;
   if(!r.success){showAlert('treg-alert',em(r));return;}
   showAlert('treg-alert',t('tagRegOk'),'ok');
   LS.r('pxf_tc_'+p.tagId);
@@ -1721,19 +2034,20 @@ function vActivation(){
     <div id="act-alert"></div>
     ${!SM.ok?`<label>${t('email')}<input id="act-email" type="email" onkeydown="hk(event,'act-submit')"></label>
       ${pwField('act-pw','password','act-submit')}
-      <button id="act-submit" class="btn btn-primary btn-block" onclick="withBtn(this,loginAndActivate)">${t('loginToActivate')}</button>`
+      <button id="act-submit" class="btn btn-primary btn-block" onclick="loginAndActivate(this)">${t('loginToActivate')}</button>`
     :`<button id="act-submit" class="btn btn-primary btn-block" onclick="withBtn(this,doActivate)">${t('activateBtn')}</button>`}
   </div>`;
 }
-async function loginAndActivate(){
-  const email=document.getElementById('act-email').value.trim(),pw=document.getElementById('act-pw').value;
-  const lr=await API.call('login',{email,password:pw},true);
-  if(!lr.success){showAlert('act-alert',em(lr));return;}
-  SM.save(lr,email); await doActivate();
+async function loginAndActivate(btn){
+  const r=await loginFlow(btn,document.getElementById('act-email').value,document.getElementById('act-pw').value,'act-alert');
+  if(!r) return;
+  await afterAuth();
+  if(SM.ok) await doActivate();
 }
 async function doActivate(){
   const p=State._tagParams||{};
   const r=await API.call('activateTag',{tagId:p.tagId,key:p.key});
+  if(r.handled) return;
   if(r.success){showAlert('act-alert',t('activationOk'),'ok');LS.r('pxf_tc_'+p.tagId);setTimeout(()=>navigate('dashboard'),1600);}
   else showAlert('act-alert',em(r));
 }
@@ -1746,6 +2060,13 @@ async function startMain(){
 
   if(resetTok&&uid){hideLoadingScreen();State._resetParams={token:resetTok,uid};State.view='resetForm';render();return;}
   if(setupTok&&uid){hideLoadingScreen();State._setupParams={token:setupTok,uid};State.view='setup';render();return;}
+
+  if(State._flash&&!(key&&tagId)){
+    hideLoadingScreen();
+    State.view='login';
+    render();
+    return;
+  }
 
   if(SM._expired&&!(key&&tagId)){
     hideLoadingScreen();
@@ -1794,7 +2115,14 @@ async function init(){
     return;
   }
   initCookies();
+  TG.init();
+  MG.init();
   SM.load();
+  /* cached ban / lockout for the stored session -> log out locally, no server call */
+  if(SM.at&&SM.email){
+    const g=Guard.cached(SM.email);
+    if(g){ wipeUserData(); State._flash=g; }
+  }
   const q=new URLSearchParams(window.location.search);
   const isTagPage=!!(q.get('key')&&q.get('tag_id'));
   if(MAINTENANCE_MODE&&!isTagPage&&!maintBypassed()){
